@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرّب الدومينو الرباعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* الفكرة: طاولة قهوة بلون أخضر غامق في الوسط، وحولها ورق عمل هادئ. الحجر عاجي والنحاسي للتنبيه. */
+:root{
+  --bg:#eceff0; --surface:#ffffff; --surface2:#f4f6f6; --ink:#14201f; --muted:#5a6968; --line:#d2d9da;
+  --felt:#12453f; --felt2:#0c332f; --felt-ink:#e8f1ee; --felt-line:rgba(255,255,255,.14);
+  --tile:#fbf7ea; --tile-edge:#cfc5a8; --pip:#1b1b1b;
+  --accent:#a86a12; --accent-soft:#f6ead6;
+  --me:#235fc0; --prt:#0b7d62; --opr:#b93434; --opl:#b0610e;
+  --good:#1a7f4e; --warn:#9a6a10; --bad:#b53326; --good-soft:#e3f3ea; --bad-soft:#f9e6e3; --warn-soft:#f7edd8;
+  --display:"Reem Kufi","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c1413; --surface:#141f1e; --surface2:#1a2726; --ink:#e6eeec; --muted:#9aaba8; --line:#2a3a38;
+    --felt:#0f3a35; --felt2:#0a2a27; --felt-ink:#e8f1ee;
+    --accent:#e0a94f; --accent-soft:#33291a;
+    --me:#7fb0ff; --prt:#46d3aa; --opr:#ff8585; --opl:#ffb469;
+    --good:#58d494; --warn:#e9b95c; --bad:#ff8272; --good-soft:#15302368; --bad-soft:#3a1d1a; --warn-soft:#33291a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1413; --surface:#141f1e; --surface2:#1a2726; --ink:#e6eeec; --muted:#9aaba8; --line:#2a3a38;
+  --felt:#0f3a35; --felt2:#0a2a27; --felt-ink:#e8f1ee;
+  --accent:#e0a94f; --accent-soft:#33291a;
+  --me:#7fb0ff; --prt:#46d3aa; --opr:#ff8585; --opl:#ffb469;
+  --good:#58d494; --warn:#e9b95c; --bad:#ff8272; --good-soft:#15302368; --bad-soft:#3a1d1a; --warn-soft:#33291a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.7}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.3;margin:0;text-wrap:balance;font-weight:600}
+p{margin:.5em 0}
+[hidden]{display:none!important}
+.muted{color:var(--muted)} .fine{color:var(--muted);font-size:.82rem}
+b.me,th.me{color:var(--me)} b.prt,th.prt{color:var(--prt)} b.opr,th.opr{color:var(--opr)} b.opl,th.opl{color:var(--opl)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 14px;min-height:36px}
+button:hover{border-color:var(--accent)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] button.pri{color:#1a1206}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.pri{color:#1a1206}}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;min-height:36px}
+
+/* ---------- الرأس ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(16px,calc((100% - 1280px)/2));border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:1.35rem} .brand p{margin:0;color:var(--muted);font-size:.85rem}
+.logo{--u:17px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500}
+.tabs a.on{background:var(--felt);color:var(--felt-ink)}
+main{padding:16px max(16px,calc((100% - 1280px)/2)) 28px}
+.foot{padding:14px 16px 26px;text-align:center;color:var(--muted);font-size:.8rem}
+
+/* ---------- الحجر ---------- */
+.tile{--u:24px;display:inline-flex;direction:ltr;flex:none;background:var(--tile);border:1px solid var(--tile-edge);border-radius:calc(var(--u)*.2);box-shadow:0 1px 0 rgba(0,0,0,.22),0 2px 5px rgba(0,0,0,.2);padding:0;vertical-align:middle;min-height:0}
+.tile.v{flex-direction:column}
+.hf{display:block;width:var(--u);height:var(--u);background-repeat:no-repeat;background-size:24% 24%;--d:radial-gradient(circle closest-side,var(--pip) 88%,transparent 100%)}
+.tile.h .hf+.hf{border-left:1px solid var(--tile-edge)} .tile.v .hf+.hf{border-top:1px solid var(--tile-edge)}
+.n1{background-image:var(--d);background-position:50% 50%}
+.n2{background-image:var(--d),var(--d);background-position:16% 16%,84% 84%}
+.n3{background-image:var(--d),var(--d),var(--d);background-position:16% 16%,50% 50%,84% 84%}
+.n4{background-image:var(--d),var(--d),var(--d),var(--d);background-position:16% 16%,84% 16%,16% 84%,84% 84%}
+.n5{background-image:var(--d),var(--d),var(--d),var(--d),var(--d);background-position:16% 16%,84% 16%,50% 50%,16% 84%,84% 84%}
+.n6{background-image:var(--d),var(--d),var(--d),var(--d),var(--d),var(--d);background-position:16% 16%,16% 50%,16% 84%,84% 16%,84% 50%,84% 84%}
+.tile.mini{--u:12px;box-shadow:0 1px 1px rgba(0,0,0,.25)} .tile.tiny{--u:13px} .tile.sm{--u:19px} .tile.big{--u:36px}
+.tn{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600}
+.tn .tile{transform:translateY(-1px)}
+
+/* ---------- رأس المحاكي ---------- */
+.simhead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.score{display:flex;align-items:stretch;gap:8px}
+.sc{display:flex;flex-direction:column;align-items:center;min-width:70px;padding:2px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--prt)}
+.sc.them{border-top-color:var(--opr)}
+.sc span{font-size:.72rem;color:var(--muted)} .sc b{font-size:1.35rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.meta{display:flex;flex-direction:column;justify-content:center;padding-inline-start:6px;font-weight:600}
+.meta small{font-weight:400;color:var(--muted);font-size:.75rem}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- هيكل الشاشة: أطراف قابلة للتخصيص حول الطاولة ---------- */
+#v-sim{display:flex;flex-direction:column;gap:10px;min-height:0}
+.simapp{flex:1 1 auto;min-height:0;direction:ltr;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "left center right" "bottom bottom bottom";gap:10px}
+.simapp>*{direction:rtl;min-width:0}
+.side-top{grid-area:top} .side-bottom{grid-area:bottom} .side-left{grid-area:left} .side-right{grid-area:right} .center{grid-area:center}
+.side{position:relative;display:flex;gap:10px;min-height:0}
+.side-left,.side-right{flex-direction:column;width:clamp(270px,23vw,360px)}
+.side-left.allauto,.side-right.allauto{width:38px}
+.side-top,.side-bottom{flex-direction:row}
+.center{display:flex;flex-direction:column;gap:8px;min-height:0}
+
+/* ---------- اللوحات ---------- */
+.pnl{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.side-left>.pnl,.side-right>.pnl{flex:1 1 0}
+.side-top>.pnl,.side-bottom>.pnl{flex:1 1 0;max-height:38vh}
+.side-bottom>.pnl:not(.auto){max-height:30vh}
+.pnl-h{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line);min-height:40px}
+.pnl-h b{font-family:var(--display);font-size:1rem}
+.pin{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px;border-color:transparent;background:transparent;color:var(--muted);font-size:.76rem}
+.pin:hover{color:var(--ink)}
+.pnl-b{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 10px}
+#pn-info .pnl-b{padding:8px}
+#pn-info:not(.auto) .pnl-h{position:absolute;top:2px;inset-inline-end:2px;border:0;min-height:0;padding:0;background:transparent;z-index:2}
+#pn-info:not(.auto) .pnl-h b{display:none}
+#pn-info{position:relative}
+.ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.ptabs button{border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;min-height:40px;font-size:.88rem;color:var(--muted)}
+.ptabs button.on{border-bottom-color:var(--felt);color:var(--ink);font-weight:600;background:transparent}
+.side-top .ptabs,.side-bottom .ptabs{grid-template-columns:repeat(3,auto);justify-content:start}
+
+/* إخفاء تلقائي: اللوحة تنطوي على الحافة وتنفتح فوق الطاولة عند المرور */
+.pnl.auto:not(.peek)>:not(.pnl-h){display:none}
+.pnl.auto:not(.peek){flex:0 0 auto;cursor:default}
+.pnl.auto:not(.peek) .pnl-h{border-bottom:0}
+.side.allauto>.pnl.auto:not(.peek){flex:1 1 0}
+.side-left.allauto .pnl.auto:not(.peek) .pnl-h,.side-right.allauto .pnl.auto:not(.peek) .pnl-h{writing-mode:vertical-rl;padding:12px 4px;justify-content:flex-start;height:100%}
+.side-left.allauto .pin span,.side-right.allauto .pnl.auto:not(.peek) .pin span{display:none}
+.pnl.peek{position:absolute;z-index:40;box-shadow:0 18px 50px rgba(0,0,0,.35);border-color:var(--accent)}
+.side-left>.pnl.peek{left:0;top:0;bottom:0;width:min(380px,70vw)}
+.side-right>.pnl.peek{right:0;top:0;bottom:0;width:min(380px,70vw)}
+.side-top>.pnl.peek{left:0;right:0;top:0;max-height:60vh}
+.side-bottom>.pnl.peek{left:0;right:0;bottom:0;max-height:60vh}
+.side-top.allauto,.side-bottom.allauto{min-height:40px}
+
+/* ---------- شريط المعلومات ---------- */
+.infostrip{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(300px,1.7fr) minmax(170px,1fr) minmax(220px,1.3fr);gap:8px;overflow:visible}
+.side-left .infostrip,.side-right .infostrip{grid-template-columns:minmax(0,1fr)}
+.ibox{border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:.86rem;min-width:0;background:var(--surface)}
+.ibox em{display:block;font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:2px}
+.ncount{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.nc{border-radius:7px;background:var(--surface2);padding:1px 0;line-height:1.25;position:relative}
+.nc span{display:block;font-size:.72rem;color:var(--muted)} .nc b{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.nc i{display:block;font-style:normal;font-size:.62rem;color:var(--good);font-weight:700}
+.nc.zero{background:var(--good-soft)} .nc.one{background:var(--bad-soft)}
+.nc.end{box-shadow:inset 0 0 0 2px #e2981f}
+.mk{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:0 6px;font-weight:600;font-size:.8rem}
+#i-partner .chips{margin:2px 0}
+
+/* ---------- الطاولة ---------- */
+.table{position:relative;direction:ltr;flex:1 1 auto;min-height:170px;border-radius:14px;background:radial-gradient(ellipse at 50% 55%,var(--felt) 0%,var(--felt2) 100%);color:var(--felt-ink);overflow:hidden}
+.seat{position:absolute;z-index:2;direction:rtl;background:rgba(255,255,255,.07);border:1.5px solid var(--felt-line);border-radius:10px;padding:5px 8px;width:124px;box-sizing:border-box}
+.seat.s2{top:8px;left:50%;transform:translateX(-50%);width:auto;min-width:150px;max-width:260px}
+.seat.s3{left:8px;top:50%;transform:translateY(-50%)}
+.seat.s1{right:8px;top:50%;transform:translateY(-50%)}
+.seat.turn{border-color:#f0c36a;box-shadow:0 0 0 3px rgba(240,195,106,.25)}
+.seat-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seat-h b{font-family:var(--display)}
+.seat.prt .seat-h b{color:#7fe3c4} .seat.opr .seat-h b{color:#ffa3a3} .seat.opl .seat-h b{color:#ffc689}
+.cnt{background:rgba(0,0,0,.28);border-radius:999px;padding:0 8px;font-size:.8rem;font-variant-numeric:tabular-nums}
+.bub{margin-inline-start:auto;display:inline-flex}
+.bub.mako,.mako{background:#f0c36a;color:#2a1c02;border-radius:6px;padding:0 8px;font-weight:700;font-size:.82rem}
+.seat-t{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px;direction:ltr;min-height:22px}
+.back{display:inline-block;width:10px;height:18px;border-radius:3px;background:linear-gradient(160deg,#fbf7ea,#d8cfb4);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.voids{font-size:.72rem;margin-top:3px;color:#f6d58e}
+.done{font-size:.8rem;opacity:.8}
+.chainbox{position:absolute;top:82px;bottom:34px;left:142px;right:142px;display:flex;align-items:center;justify-content:center}
+.chain{position:relative;--cu:28px}
+.chain .tile{position:absolute;--u:var(--cu)}
+.empty{direction:rtl;opacity:.75;font-size:.95rem;padding:20px;text-align:center}
+.endsbar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);direction:rtl;font-size:.86rem;white-space:nowrap}
+.endtag{font-weight:700;background:#f0c36a;color:#2a1c02;border-radius:999px;padding:0 10px}
+.hf.open{box-shadow:inset 0 0 0 2.5px #e2981f} .tile.opent{outline:2.5px solid #e2981f;outline-offset:1px}
+.tile.new{animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(1.35);box-shadow:0 0 0 6px rgba(240,195,106,.5)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.tile.new{animation:none}}
+/* السحب والإفلات */
+.table.dropping .tile.endt.ok,.table.dropping .endtag.ok{box-shadow:0 0 0 3px #7fe3c4,0 0 18px rgba(127,227,196,.6)}
+.table.dropping .tile.endt.hot,.table.dropping .endtag.hot{box-shadow:0 0 0 4px #f0c36a,0 0 24px rgba(240,195,106,.9)}
+.table.dropping.anywhere{box-shadow:inset 0 0 0 3px #7fe3c4}
+.ghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;--u:34px;box-shadow:0 16px 30px rgba(0,0,0,.45),0 0 0 3px #f0c36a!important;opacity:.95}
+.hand .tile.dragging{opacity:.25}
+.chooser{position:fixed;z-index:110;direction:rtl;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 14px 40px rgba(0,0,0,.4);width:290px}
+.chooser b{display:block;margin-bottom:8px}
+.chooser .row{display:flex;gap:8px} .chooser .row button{flex:1}
+.chooser small{display:block;color:var(--muted);margin-top:6px}
+
+/* ---------- إيدك ---------- */
+.mybox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 12px 8px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h hand" "a a";gap:2px 14px;align-items:center}
+.mine-h{grid-area:h;display:flex;flex-direction:column;font-size:.8rem;color:var(--muted)}
+.mine-h b{font-family:var(--display);font-size:1.02rem}
+.hand{grid-area:hand;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr;padding:4px 0;min-height:80px;align-items:flex-end}
+.hand .tile{transition:transform .12s;touch-action:none}
+.hand .tile.can{cursor:grab;box-shadow:0 0 0 2px var(--accent),0 3px 6px rgba(0,0,0,.25)}
+.hand .tile.can:hover{transform:translateY(-5px)}
+.hand .tile.cant{opacity:.42;cursor:default}
+.hand .tile.sel{transform:translateY(-10px);box-shadow:0 0 0 3px var(--me),0 6px 10px rgba(0,0,0,.3)}
+.hand.static{min-height:0}
+.actions{grid-area:a;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:36px}
+.hint{color:var(--muted);font-size:.88rem} .final{font-family:var(--display);font-size:1.05rem}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.9rem}
+.toggles label{display:inline-flex;align-items:center;gap:5px}
+.toggles select{min-height:30px;padding:2px 8px}
+
+/* ---------- قائمة الشرح ---------- */
+.feed{display:flex;flex-direction:column;gap:2px}
+.fgroup{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6px;border:0;border-radius:6px;background:var(--surface2);min-height:30px;padding:2px 10px;font-size:.8rem;font-weight:700;color:var(--muted);text-align:start}
+.fgroup small{font-weight:400}
+.frow{display:flex;align-items:center;gap:7px;width:100%;min-height:34px;border:0;border-radius:6px;background:transparent;padding:3px 8px;font-size:.84rem;text-align:start;color:inherit}
+.frow:hover{background:var(--surface2)}
+.frow i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.frow.me i{background:var(--me)} .frow.prt i{background:var(--prt)} .frow.opr i{background:var(--opr)} .frow.opl i{background:var(--opl)}
+.frow .ft{flex:none;font-weight:600;white-space:nowrap}
+.frow .ft .tile{--u:10px}
+.frow .fs{min-width:0;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow.pass{background:var(--warn-soft)}
+.feed .card{margin:4px 0;font-size:.92rem}
+.feed .card header{cursor:pointer}
+
+/* ---------- الشاشات الضيقة: كل شي تحت بعضه ---------- */
+.simapp.narrow{display:flex;flex-direction:column}
+.simapp.narrow .side{width:auto!important;flex-direction:column}
+.simapp.narrow .side-top{order:1} .simapp.narrow .center{order:2} .simapp.narrow .side-right{order:3} .simapp.narrow .side-left{order:4} .simapp.narrow .side-bottom{order:5}
+.simapp.narrow .pnl{max-height:none!important;flex:0 0 auto!important}
+.simapp.narrow .pnl-b{max-height:70vh}
+.simapp.narrow .infostrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.simapp.narrow .table{min-height:420px}
+.simapp.narrow .seat{top:8px;transform:none;width:auto;max-width:32%}
+.simapp.narrow .seat.s2{left:50%;transform:translateX(-50%)}
+.simapp.narrow .chainbox{top:104px;left:8px;right:8px}
+@media (max-width:560px){.tile.big{--u:31px}.mybox{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "hand" "a"}}
+.modal-box.wide{max-width:760px}
+.lt{min-width:560px;border-collapse:collapse;margin:8px 0}
+.lt th,.lt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.lt tbody th{text-align:start}
+.lt input{width:18px;height:18px;accent-color:var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 4px}
+.presets span{color:var(--muted);font-size:.86rem}
+
+/* ---------- المدرّب ---------- */
+.adv{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--me);border-radius:10px;padding:10px 12px}
+.adv h3{font-size:1.05rem;margin-bottom:6px}
+.ask{margin:6px 0 10px;padding-inline-start:20px;color:var(--muted)}
+.cand{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;background:var(--surface2)}
+.cand.best{border-color:var(--good);background:var(--good-soft)}
+.cand-h{display:flex;align-items:center;gap:10px}
+.cand-h>div{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.cand-h small{color:var(--muted)}
+.pill{margin-inline-start:auto;background:var(--good);color:#fff;border-radius:999px;padding:1px 10px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.pill.dim{background:transparent;color:var(--muted);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.mts{display:grid;gap:3px;margin:8px 0 4px}
+.mt{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:.84rem}
+.mt i{display:block;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.mt u{display:block;height:100%;background:var(--muted);border-radius:99px}
+.mt.win u{background:var(--good)} .mt.nx u{background:var(--opr)} .mt.pt u{background:var(--prt)}
+.mt b{font-variant-numeric:tabular-nums;text-align:end}
+.mt.ev{grid-template-columns:minmax(0,9.5em) 1fr} .mt.ev b{text-align:start}
+.pros,.cons{list-style:none;margin:4px 0 0;padding:0;font-size:.88rem}
+.pros li,.cons li{padding-inline-start:20px;position:relative}
+.pros li::before{content:"＋";position:absolute;inset-inline-start:0;color:var(--good);font-weight:700}
+.cons li::before{content:"−";position:absolute;inset-inline-start:3px;color:var(--bad);font-weight:700}
+.cons-p{color:var(--bad)}
+.sec-btn{margin-top:8px;min-height:32px;padding:3px 12px;font-size:.86rem}
+.card{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--line);border-radius:10px;padding:9px 12px}
+.card.me{border-inline-start-color:var(--me)} .card.prt{border-inline-start-color:var(--prt)} .card.opr{border-inline-start-color:var(--opr)} .card.opl{border-inline-start-color:var(--opl)}
+.card.start,.card.result{background:var(--accent-soft);border-inline-start-color:var(--accent)}
+.card header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{font-size:.74rem;font-weight:700;border-radius:999px;padding:0 9px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.chip.me{color:var(--me)} .chip.prt{color:var(--prt)} .chip.opr{color:var(--opr)} .chip.opl{color:var(--opl)}
+.sec{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;margin-top:6px;font-size:.9rem}
+.sec em{font-style:normal;font-size:.74rem;font-weight:700;align-self:start;margin-top:3px;text-align:center;border-radius:6px;padding:1px 0}
+.sec ul{margin:0;padding:0;list-style:none} .sec li+li{margin-top:3px}
+.sec.sure em{background:var(--good-soft);color:var(--good)} .sec.read em{background:var(--warn-soft);color:var(--warn)}
+.sec.nums em{background:var(--surface2);color:var(--me);border:1px solid var(--line)} .sec.alert em{background:var(--bad-soft);color:var(--bad)}
+.grade{margin-top:6px;border-radius:8px;padding:5px 10px;font-size:.9rem;display:flex;flex-wrap:wrap;gap:4px 10px}
+.g1{background:var(--good-soft)} .g1 b{color:var(--good)} .g2{background:var(--surface2)} .g2 b{color:var(--good)}
+.g3{background:var(--warn-soft)} .g3 b{color:var(--warn)} .g4{background:var(--bad-soft)} .g4 b{color:var(--bad)}
+
+/* ---------- العدّ ---------- */
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;direction:ltr;max-width:430px;margin-inline:auto}
+.cgx{display:block}
+.cgc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 3px;border-radius:8px;border:1px solid var(--line);background:var(--surface);min-height:0}
+.cgc.onb{opacity:.3} .cgc.mine{border-color:var(--me);box-shadow:inset 0 0 0 1.5px var(--me)}
+.cgc.pick{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:16px;width:26px}
+.bars i{flex:1;min-height:1px;border-radius:2px 2px 0 0;background:var(--muted)}
+.bars i.opr,.lg.opr{background:var(--opr)} .bars i.prt,.lg.prt{background:var(--prt)} .bars i.opl,.lg.opl{background:var(--opl)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.78rem;color:var(--muted);margin:8px 0}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px;background:var(--muted)}
+.lg.onb{opacity:.3} .lg.lgme{background:var(--me)}
+.pickinfo{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.9rem}
+table{border-collapse:collapse;width:100%}
+.numt th,.numt td,.knt th,.knt td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.numt thead th,.knt thead th{font-size:.78rem;color:var(--muted);font-weight:600}
+.numt tbody th{text-align:start;font-weight:600}
+.numt{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:10px;font-size:.9rem}
+.numt tr.dead td,.numt tr.dead th{color:var(--muted)}
+.tag{background:var(--good);color:#fff;border-radius:6px;padding:0 6px;font-size:.72rem}
+.scroll{overflow-x:auto}
+#know h4{margin-top:16px}
+.knt{background:var(--surface);border:1px solid var(--line);font-size:.84rem;min-width:340px}
+.knt th,.knt td{padding:5px 3px}
+.knt td.hv{background:color-mix(in srgb,var(--prt) calc(var(--v)*45%),transparent)}
+.knt td.x{color:var(--bad);font-weight:700}
+
+/* ---------- النافذة ---------- */
+.modal{position:fixed;inset:0;background:rgba(5,15,14,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:20}
+.modal-box{background:var(--surface);border-radius:14px;padding:18px;max-width:520px;width:100%;border:1px solid var(--line)}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.who button{font-weight:600} .who button.on{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent)}
+.who small{font-weight:400;opacity:.8}
+.mg small{font-size:.62rem;min-height:1em;line-height:1}
+.mg.set{background:var(--surface2)} .mg.me{border-color:var(--me)} .mg.prt{border-color:var(--prt)} .mg.opr{border-color:var(--opr)} .mg.opl{border-color:var(--opl)}
+.mg.set{border-width:2px}
+.modal-box label{display:block;margin-top:12px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.err{color:var(--bad);min-height:1.2em;margin:6px 0 0}
+
+/* ---------- المختبر والاحتمالات ---------- */
+.prose-head{max-width:70ch;margin-bottom:12px} .prose-head h2{font-size:1.5rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.panel h3{font-size:1.08rem;margin-bottom:6px}
+.labbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.labbar small{color:var(--muted)}
+.labtop,.labcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media (max-width:860px){.labtop,.labcols{grid-template-columns:minmax(0,1fr)}}
+.others{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.oh{display:flex;align-items:center;gap:4px;flex-wrap:wrap;direction:ltr} .oh b{direction:rtl;min-width:4em;font-size:.86rem}
+.lbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:118px;align-items:end;direction:ltr}
+.lb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;font-size:.78rem}
+.lb i{display:block;width:70%;background:var(--prt);border-radius:4px 4px 0 0;min-height:2px}
+.lb b{font-variant-numeric:tabular-nums} .lb span{color:var(--muted)}
+.notes{margin:10px 0 0;padding-inline-start:18px;font-size:.92rem}
+.oddsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.oddsgrid .wide{grid-column:1/-1}
+@media (max-width:980px){.oddsgrid{grid-template-columns:minmax(0,1fr)}}
+.hb{display:grid;gap:5px;margin:8px 0}
+.hbr{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:.88rem}
+.hbr i{display:block;height:12px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.hbr u{display:block;height:100%;background:var(--prt);border-radius:4px}
+.hbr b{font-variant-numeric:tabular-nums;text-align:end}
+.numt.wide{min-width:480px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+@media (max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc label{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.calc input{width:100%;accent-color:var(--accent)}
+.calc-out{font-size:1.1rem;margin-top:10px}
+
+/* ---------- الدليل ---------- */
+.guide{max-width:72ch;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,34px) 28px}
+.guide h2{font-size:1.7rem} .guide .lead{color:var(--muted);font-size:1.02rem}
+.guide section{margin-top:26px;scroll-margin-top:12px}
+.guide h3{font-size:1.25rem;padding-bottom:5px;border-bottom:2px solid var(--felt);margin-bottom:8px}
+.guide h4{font-size:1.02rem;margin-top:14px}
+.guide ul,.guide ol{padding-inline-start:22px;margin:.4em 0} .guide li{margin:.3em 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.toc a{font-size:.84rem;text-decoration:none;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 11px}
+.toc a:hover{border-color:var(--accent)}
+.box{background:var(--accent-soft);border-radius:12px;padding:14px 18px;border-inline-start:4px solid var(--accent)}
+.guide .box h3{border:0}
+.formula{background:var(--surface2);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-weight:600;text-align:center}
+.readt td:nth-child(2){text-align:start}
+
+@media (max-width:560px){.top{padding-block:10px}.brand h1{font-size:1.15rem}.tabs{gap:2px;width:100%}.tabs a{padding:5px 10px;font-size:.92rem;flex:1;text-align:center;white-space:nowrap}.ctl{width:100%}.ctl select{flex:1;min-width:0}}
+
+/* ---------- تخمين الأيادي ---------- */
+
+.gs{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.gs.prt{border-inline-start-color:var(--prt)} .gs.opr{border-inline-start-color:var(--opr)} .gs.opl{border-inline-start-color:var(--opl)}
+.gs h4{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font-size:1.02rem}
+.gs h4 small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:.78rem}
+.gs h5{font-family:var(--body);font-size:.8rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.gt{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em 4.4em;gap:6px;align-items:center;font-size:.86rem;padding:1px 0}
+.gt i{display:block;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.gt u{display:block;height:100%;border-radius:99px;background:var(--prt)}
+.gs.opr .gt u{background:var(--opr)} .gs.opl .gt u{background:var(--opl)}
+.gt b{text-align:end;font-variant-numeric:tabular-nums} .gt small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.combo{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:5px 0;border-top:1px dashed var(--line)}
+.combo b{min-width:3em;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chipn{border:1px solid var(--line);border-radius:999px;padding:0 9px;font-size:.82rem;background:var(--surface2);font-variant-numeric:tabular-nums}
+.chipn.hi{border-color:var(--good);color:var(--good);font-weight:600} .chipn.lo{border-color:var(--bad);color:var(--bad)}
+.sm{font-size:.86rem}
+.pguess{background:var(--surface2);border:1px dashed var(--prt);border-radius:8px;padding:6px 10px;font-size:.9rem;margin:6px 0 0}
+
+body.simmode .foot{display:none}
+body.simmode main{padding-bottom:10px}
+.simapp.narrow .seat{width:31%!important;max-width:none;min-width:0;padding:3px 6px;font-size:.85rem}
+.simapp.narrow .seat.s3{left:2%} .simapp.narrow .seat.s1{right:2%} .simapp.narrow .seat.s2{left:50%;transform:translateX(-50%)}
+.simapp.narrow .back{width:8px;height:15px}
+.simapp.narrow .pin{display:none}
+@media (max-width:560px){.simapp.narrow .infostrip{grid-template-columns:repeat(2,minmax(0,1fr))}.simapp.narrow .ibox.wide{grid-column:1/-1}}
+
+/* =========== الطاولة هي الصفحة =========== */
+#v-sim{display:block}
+.felt{position:relative;direction:ltr;border-radius:16px;overflow:clip;color:var(--felt-ink);background:radial-gradient(ellipse at 50% 52%,#155049 0%,#0f3c37 55%,#0a2b27 100%);min-height:600px;font-size:14px}
+.felt>*{direction:rtl}
+.felt button{color:inherit}
+.felt .tb{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:12px;padding:0 12px;background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,0));z-index:5}
+.felt .score{display:flex;gap:6px;align-items:center}
+.felt .sc{display:inline-flex;align-items:baseline;gap:6px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-top:1px solid rgba(255,255,255,.15);border-radius:10px;padding:2px 10px;font-size:13px;min-width:0;flex-direction:row;color:var(--felt-ink)}
+.felt .sc b{font-size:18px}
+.felt .sc.us{box-shadow:inset 0 -2px 0 #46d3aa} .felt .sc.them{box-shadow:inset 0 -2px 0 #ff8585}
+.felt .meta{font-size:12px;font-weight:400;opacity:.85;display:inline;padding:0}
+.felt .meta small{color:inherit;opacity:.7}
+.nstrip{display:flex;gap:4px;margin-inline:auto}
+.nb{width:46px;min-height:40px;padding:2px 0;line-height:1.15;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.nb small{display:block;font-size:11px;opacity:.8} .nb b{font-size:16px}
+.nb.zero{background:rgba(88,212,148,.22);border-color:#58d494} .nb.one{background:rgba(255,138,122,.2);border-color:#ff8a7a} .nb.end{box-shadow:0 0 0 2px #f0c36a}
+.tbtns{display:flex;gap:4px;align-items:center}
+.tbtns select,.tbtns button{min-height:36px;padding:0 10px;font-size:13px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:9px;color:var(--felt-ink)}
+.tbtns select{max-width:160px} .tbtns select option{color:#14201f}
+.tbtns .gear{display:grid;place-items:center;width:38px;padding:0}
+/* الكراسي */
+.felt .seat{position:absolute;z-index:3;background:rgba(0,0,0,.24);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:7px 11px;width:210px;transform:none}
+.felt .seat.s2{top:58px;left:50%;transform:translateX(-50%)}
+.felt .seat.s3{left:14px;top:34%}
+.felt .seat.s1{right:14px;top:34%}
+.felt .seat-h{display:flex;align-items:center;gap:6px}
+.felt .seat-h b{font-size:16px}
+.crown{background:#f0c36a;color:#2a1c02;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700}
+.felt .voids{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-height:2px;color:var(--felt-ink);font-size:12px}
+.felt .mk{background:#f0c36a;color:#2a1c02;border-radius:6px;padding:0 6px;font-weight:700;font-size:11.5px}
+.lk{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.8em;gap:6px;align-items:center;font-size:12px;margin-top:2px}
+.lk i{height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;display:block}
+.lk u{display:block;height:100%;border-radius:9px;background:#ccc}
+.seat.prt .lk u{background:#7fe3c4} .seat.opr .lk u{background:#ffa3a3} .seat.opl .lk u{background:#ffc689}
+.lk b{text-align:end;font-variant-numeric:tabular-nums}
+.pg{font-size:12px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.pg span{display:inline-flex;align-items:center;gap:3px}
+.seat .more{display:none}
+.seat:hover{z-index:20;background:rgba(6,26,23,.95)}
+.seat:hover .more{display:block}
+.seat .op{font-size:11.5px}
+/* الأحجار */
+.felt .chainbox{position:absolute;top:200px;bottom:150px;left:250px;right:250px;display:flex;align-items:center;justify-content:center;z-index:8;pointer-events:none}
+.felt .chain{pointer-events:auto}
+.gw.up .gwhy{top:auto;bottom:calc(100% + 8px)}
+.felt .endsbar{position:absolute;bottom:128px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;white-space:nowrap}
+.tile.lit{box-shadow:0 0 0 3px #fff,0 0 20px rgba(255,255,255,.7)!important;z-index:2}
+.gw{position:absolute;z-index:4}
+.gw .gtile{position:relative;opacity:.6;border:2px dashed #58d494;box-shadow:none;cursor:pointer;padding:0;min-height:0}
+.gw.best .gtile{opacity:.92;border:2px solid #58d494;box-shadow:0 0 0 4px rgba(88,212,148,.25),0 0 24px rgba(88,212,148,.5)}
+.gw .gtile:hover,.gw .gtile:focus-visible{opacity:1}
+.gw .gb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;white-space:nowrap;direction:rtl;font-size:11.5px;background:rgba(10,30,27,.92);border:1px solid #58d494;border-radius:8px;padding:1px 7px;pointer-events:none}
+.gw.best .gb{background:#1a7f4e}
+.gwhy{display:none;position:absolute;top:calc(100% + 30px);left:50%;transform:translateX(-50%);width:290px;direction:rtl;background:rgba(250,252,251,.98);color:#14201f;border-radius:12px;padding:8px 12px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:13px;z-index:30}
+.gw:hover .gwhy,.gw:focus-within .gwhy{display:block}
+.gwhy ul{list-style:none;margin:4px 0 0;padding:0}
+.gwhy li{padding-inline-start:16px;position:relative;margin:2px 0}
+.gwhy li.p:before{content:"+";position:absolute;inset-inline-start:0;color:#1a7f4e;font-weight:800}
+.gwhy li.c:before{content:"−";position:absolute;inset-inline-start:2px;color:#b53326;font-weight:800}
+/* إيدك */
+.handbox{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:auto auto;grid-template-areas:"h hand" "a a";gap:2px 16px;align-items:center;padding:8px 22px 8px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-bottom:0;border-radius:18px 18px 0 0;max-width:calc(100% - 20px)}
+.handbox.lead{box-shadow:0 0 0 2px rgba(240,195,106,.5)}
+.handbox .mine-h{grid-area:h;display:flex;flex-direction:column;font-size:12px;color:var(--felt-ink)}
+.handbox .mine-h b{color:#9cc3ff;font-family:var(--display);font-size:17px}
+.handbox .hand{grid-area:hand;min-height:0;padding:0}
+.handbox .actions{grid-area:a;min-height:30px}
+.handbox .hint{color:var(--felt-ink);opacity:.85}
+.handbox .actions button:not(.pri){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+/* القطع */
+#widgets{position:absolute;inset:0;pointer-events:none;z-index:7}
+.w{position:absolute;pointer-events:auto;width:var(--ww);background:rgba(6,26,23,.86);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:13px;display:flex;flex-direction:column}
+.w>header{display:flex;align-items:center;gap:6px;padding:3px 6px 3px 10px;border-bottom:1px solid rgba(255,255,255,.12);flex:none}
+.w>header b{font-family:var(--display);font-size:14px}
+.wm{margin-inline-start:auto;display:flex;gap:1px}
+.wm button{font-size:11px;background:transparent;border:1px solid transparent;border-radius:6px;padding:0 6px;min-height:26px;opacity:.65}
+.wm button.on{border-color:#f0c36a;color:#f0c36a;opacity:1}
+.wm button:hover{opacity:1}
+.w .wb{padding:6px 10px 8px;overflow:auto;min-height:0}
+.w.hv:not(.open){width:auto;opacity:.88}
+.w.hv:not(.open)>.wb{display:none}
+.w.hv:not(.open)>header{border-bottom:0}
+.w.hv.open{z-index:30;border-color:#f0c36a;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.w .op{opacity:.8;font-size:12px}
+.w .sep{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.12)}
+.w b.good{color:#58d494} .w b.bad{color:#ff8a7a}
+.w b.me,.w span.me{color:#9cc3ff} .w b.prt,.w span.prt,.w th.prt{color:#7fe3c4} .w b.opr,.w span.opr,.w th.opr{color:#ffa3a3} .w b.opl,.w span.opl,.w th.opl{color:#ffc689}
+.felt b.me{color:#9cc3ff} .felt b.prt{color:#7fe3c4} .felt b.opr{color:#ffa3a3} .felt b.opl{color:#ffc689}
+.pbar{display:grid;grid-template-columns:3.6em minmax(0,1fr) 2.6em;gap:6px;align-items:center;margin:2px 0}
+.pbar i,.tbars i,.gt i{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;display:block}
+.pbar u,.tbars u,.gt u{display:block;height:100%;border-radius:9px;background:#9cc3ff}
+u.prt{background:#7fe3c4!important} u.opr{background:#ffa3a3!important} u.opl{background:#ffc689!important} u.me{background:#9cc3ff!important}
+.chipsel{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px}
+.chipsel button{font-size:11.5px;min-height:24px;padding:0 7px;border-radius:99px;background:transparent;border:1px solid rgba(255,255,255,.2)}
+.chipsel button.on{background:#f0c36a;color:#2a1c02;border-color:#f0c36a;font-weight:700}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
+.tbars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:11px}
+.tbars div{display:flex;flex-direction:column;gap:1px;min-width:0;white-space:nowrap}
+.g{display:flex;align-items:center;gap:6px;margin:3px 0}
+.g span:nth-child(2){flex:1;min-width:0}
+.g small{opacity:.75}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.gd1,.gd2{background:#58d494} .gd3{background:#f0c36a} .gd4{background:#ff8a7a}
+.gl1,.gl2{color:#58d494} .gl3{color:#f0c36a} .gl4{color:#ff8a7a}
+.wt{border-collapse:collapse;width:100%;font-size:12px}
+.wt th,.wt td{padding:2px 3px;text-align:center;font-variant-numeric:tabular-nums}
+.wt thead th{font-size:10.5px;opacity:.75;font-weight:500}
+.wt td.x{color:#ff8a7a;font-weight:700}
+.wt td.hv{background:rgba(127,227,196,calc(var(--v)*.45));border-radius:4px}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.d{min-height:24px;padding:0 6px;font-size:11px;border-radius:7px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18)}
+.d.prt{border-color:#7fe3c4} .d.opr{border-color:#ffa3a3} .d.opl{border-color:#ffc689} .d.me{border-color:#9cc3ff}
+.d.mk{background:#f0c36a;color:#2a1c02;font-weight:700}
+.d.gb1,.d.gb2{box-shadow:inset 0 -3px 0 #58d494} .d.gb3{box-shadow:inset 0 -3px 0 #f0c36a} .d.gb4{box-shadow:inset 0 -3px 0 #ff8a7a}
+.d.pin,.d:hover{background:#fff;color:#14201f}
+.linkbtn{margin-top:6px;font-size:12px;min-height:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:0 10px}
+.gs{margin-bottom:8px} .gt{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.8em;gap:6px;align-items:center;font-size:12px;margin:2px 0}
+.gt b{text-align:end} .combo{font-size:12px;margin-top:3px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.w .cand{background:rgba(255,255,255,.95);color:#14201f}
+.w .cand.best{background:#e3f3ea}
+.w .fine{color:var(--felt-ink);opacity:.7}
+/* وضع الترتيب */
+.felt.editing .w{outline:2px dashed #f0c36a;outline-offset:3px}
+.felt.editing .w>header{cursor:move;background:rgba(240,195,106,.18)}
+.felt.editing:before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:20px 20px}
+.editbar{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:40;background:#f0c36a;color:#2a1c02;border-radius:99px;padding:4px 6px 4px 14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.editbar[hidden]{display:none}
+.editbar button{min-height:30px;color:#fff!important}
+/* بطاقة آخر نزلة */
+.felt .callout{position:absolute;z-index:25;width:340px;max-height:60%;overflow:auto;background:rgba(250,252,251,.98);color:#14201f;border-radius:14px;padding:4px;box-shadow:0 16px 44px rgba(0,0,0,.5);transition:transform .35s ease,opacity .35s ease}
+.felt .callout .card{border:0;margin:0;box-shadow:none;background:transparent}
+.callout.at1{right:236px;top:30%} .callout.at3{left:236px;top:30%} .callout.at2{left:50%;top:200px;transform:translateX(-50%)}
+.callout.at0{left:50%;bottom:150px;transform:translateX(-50%)} .callout.atc{left:50%;top:40%;transform:translate(-50%,-50%)}
+.callout.fly{opacity:0;transform:translate(-40vw,30vh) scale(.2)}
+.callout.at2.fly,.callout.at0.fly{transform:translate(-40vw,30vh) scale(.2)}
+.ctimer{height:3px;border-radius:9px;background:#e3e7e7;margin:2px 10px 2px;overflow:hidden} .ctimer u{display:block;height:100%;width:100%;background:#8f590c}
+.callout small.op{display:block;padding:0 10px 6px;color:#5a6968;font-size:11.5px}
+.cnav{display:flex;gap:6px;padding:4px 8px 8px}
+.cnav button{flex:1;min-height:32px;font-size:13px;color:#14201f!important}
+@media (prefers-reduced-motion:reduce){.felt .callout{transition:none}}
+/* نهاية الكيم */
+.endov{position:absolute;z-index:35;left:50%;top:46%;transform:translate(-50%,-50%);width:min(560px,92%);max-height:80%;overflow:auto;background:rgba(250,252,251,.99);color:#14201f;border-radius:16px;padding:8px 10px 12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.endov .card{border:0;background:transparent;font-size:15px}
+.endov .x{position:absolute;top:8px;left:8px;min-height:32px;width:34px;padding:0;color:#14201f!important}
+.endov .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.endov .actions button{color:#14201f}
+.endov .actions button.pri{color:#fff}
+/* السجل الكامل */
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);z-index:60;background:var(--surface);color:var(--ink);box-shadow:10px 0 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.drawer[hidden]{display:none}
+.drawer .dh{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.drawer .dh b{font-family:var(--display);font-size:1.05rem}
+.drawer .dh select{flex:1;min-width:0}
+.drawer .db{flex:1;overflow:auto;padding:8px}
+.drawer .fgroup{display:block}
+/* الشاشات الضيقة */
+.felt.narrow{min-height:0;height:auto!important;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:12px}
+.felt.narrow>*{position:static!important;transform:none!important;width:auto!important;max-width:none!important}
+.felt.narrow .tb{height:auto;flex-wrap:wrap;background:none;padding:0}
+.felt.narrow .nstrip{order:3;width:100%;justify-content:space-between;margin:0}
+.felt.narrow .nb{flex:1;width:auto}
+.felt.narrow .seat{display:inline-block}
+.felt.narrow .chainbox{height:340px;flex:none}
+.felt.narrow #widgets{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+.felt.narrow .w{position:static;width:auto;max-height:none}
+.felt.narrow .handbox{border-radius:14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.felt.narrow .callout{position:fixed!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;width:auto!important;max-height:45vh}
+.felt.narrow .endov{position:fixed!important;left:8px!important;right:8px!important;top:10%!important;width:auto!important}
+.felt.narrow .wm button[data-wm="hover"]{display:none}
+.felt.narrow .gwhy{display:none!important}
+.felt.narrow .seat .more{display:none}
+
+.w.hv.open{max-height:75%!important}
+.felt .w>header,.felt .seat,.felt .hand,.felt .tb,.felt .dots{user-select:none;-webkit-user-select:none}
+
+/* الشفافية القابلة للتعديل */
+.felt{--pa:.75}
+.w{background:rgba(6,26,23,var(--pa))!important}
+.felt .callout{background:rgba(250,252,251,var(--pa))!important;backdrop-filter:none}
+.felt .callout .card .sec em{opacity:.95}
+.endov{background:rgba(250,252,251,var(--pa))!important}
+.gwhy{background:rgba(250,252,251,var(--pa))!important}
+.w .cand{background:rgba(255,255,255,var(--pa))!important} .w .cand.best{background:rgba(227,243,234,var(--pa))!important}
+.felt .callout,.endov,.gwhy{text-shadow:0 0 6px rgba(255,255,255,calc(1 - var(--pa)))}
+.alpha{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.alpha input{flex:1;min-width:180px;accent-color:var(--accent)}
+.callout.fix-tc{left:50%;top:60px;transform:translateX(-50%)} .callout.fix-bl{left:14px;bottom:14px} .callout.fix-br{right:14px;bottom:14px}
+.lt select.spot{min-height:32px;padding:2px 6px;font-size:.85rem}
+/* نسبة الفوز فوق أحجار إيدك */
+.hand .tile{position:relative}
+.hand .tile[data-pct]::after{content:attr(data-pct);position:absolute;bottom:calc(100% + 4px);top:auto;left:50%;transform:translateX(-50%);font:700 11.5px/1 var(--body);background:rgba(10,30,27,.9);color:#e8f1ee;border:1px solid #58d494;border-radius:7px;padding:3px 5px;white-space:pre;direction:ltr;text-align:center;line-height:1.25}
+.hand .tile.bestp[data-pct]::after{background:#1a7f4e;border-color:#b9f0d2}
+.hand .tile.bestp{box-shadow:0 0 0 3px #58d494,0 0 18px rgba(88,212,148,.55)!important}
+.handbox .hand{padding-top:34px}
+
+/* شرح آخر نزلة: نص فقط يطفو على الطاولة */
+.felt .callout.textonly{background:transparent!important;box-shadow:none;border:0;color:#f3f8f6;padding:0;overflow:visible;pointer-events:auto;
+  text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.6)}
+.callout.textonly .card{background:transparent!important;border:0!important;padding:2px 4px;color:inherit}
+.callout.textonly .card header .chip{display:none}
+.callout.textonly .card header b{font-family:var(--display);font-size:1.05rem}
+.callout.textonly .sec{grid-template-columns:3.6em minmax(0,1fr)}
+.callout.textonly .sec em{background:transparent!important;border:0!important;text-align:start;padding:0;font-size:.78rem;text-shadow:inherit}
+.callout.textonly .sec.sure em{color:#7ff0b2} .callout.textonly .sec.read em{color:#f6d58e} .callout.textonly .sec.nums em{color:#a9c8ff} .callout.textonly .sec.alert em{color:#ffb1a6}
+.callout.textonly b{color:#fff}
+.callout.textonly .grade{background:transparent!important;padding:0}
+.callout.textonly .grade b{text-shadow:inherit}
+.callout.textonly .tile{text-shadow:none}
+.callout.textonly .ctimer{background:rgba(255,255,255,.18);margin:4px 4px 0} .callout.textonly .ctimer u{background:#f0c36a}
+.callout.textonly small.op{color:#e8f1ee;opacity:.75;padding:2px 4px}
+.callout.textonly .cnav button{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.3);color:#fff!important;text-shadow:none}
+.callout.textonly .mako{text-shadow:none}
+.callout.textonly.at1,.callout.textonly.at3{top:21%}
+.callout.textonly{width:330px;font-size:13.5px}
+.handbox .actions{max-width:560px;margin-inline:auto}
+
+.tbtns .gear.set{width:auto;display:inline-flex;gap:6px;align-items:center;padding:0 12px;background:#8f590c;border-color:#c98a2a;font-weight:600}
+.callout.fix-hand{left:50%;bottom:150px;transform:translateX(-50%)}
+.callout .cnav .pri{color:#fff!important}
+.modal-box.wide{max-height:88vh;overflow:auto}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-18px;background:var(--surface);padding:6px 0;z-index:2}
+.snav{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.snav a{font-size:.85rem;text-decoration:none;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:2px 12px}
+.sset{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.sset h4{margin:0 0 6px;font-size:1.05rem}
+.toggles.col{flex-direction:column;align-items:flex-start;gap:8px}
+.modal{z-index:100}.drawer{z-index:110}.chooser{z-index:120}
+@media (max-width:1350px){
+  .felt .tb{gap:6px;padding:0 8px}
+  .nb{width:36px;min-height:36px} .nb small{font-size:10px} .nb b{font-size:14px}
+  .tbtns select{max-width:110px}
+  .tbtns select,.tbtns button{padding:0 7px;font-size:12px}
+  .felt .meta small{display:none}
+}
+@media (max-width:1180px){ .felt .meta{display:none} .tbtns select{max-width:90px} }
+
+/* ملء الشاشة */
+body.full .top{display:none}
+body.full main{padding:0}
+body.full .felt{border-radius:0}
+body.full #v-sim{padding:0}
+.tbtns .fs{display:inline-flex;align-items:center;gap:5px}
+.tbtns .fs[aria-pressed="true"]{background:#f0c36a;color:#2a1c02;border-color:#f0c36a}
+@media (max-width:1350px){.tbtns .fs span{display:none}}
+#v-sim:fullscreen{background:#0a2b27;width:100vw;height:100vh;overflow:auto}
+#v-sim:fullscreen .felt{border-radius:0}
+body.full #v-sim{position:relative}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="tile v logo"><b class="hf n6"></b><b class="hf n6"></b></span>
+    <div><h1>مدرّب الدومينو الرباعي</h1><p>العب، اقرأ كل نزلة، واحسبها مثل المحترف</p></div>
+  </div>
+  <nav class="tabs" aria-label="أقسام الصفحة">
+    <a href="#sim" data-tab="sim">المحاكي</a>
+    <a href="#lab" data-tab="lab">مختبر العينات</a>
+    <a href="#odds" data-tab="odds">الاحتمالات</a>
+    <a href="#guide" data-tab="guide">الدليل</a>
+  </nav>
+</header>
+
+<main>
+<!-- ===================== المحاكي ===================== -->
+<section id="v-sim" class="view">
+  <div class="felt" id="table">
+    <div class="tb">
+      <div class="score">
+        <span class="sc us">فريقك <b id="sc-us">0</b></span>
+        <span class="sc them">الخصم <b id="sc-them">0</b></span>
+        <span class="meta"><span id="round-meta"></span> <small id="seedtag"></small></span>
+      </div>
+      <div class="nstrip" id="nstrip" aria-label="الباقي من كل رقم عند غيرك"></div>
+      <div class="tbtns">
+        <label for="scenario" class="vh">نوع اللعب</label>
+        <select id="scenario"></select>
+        <button type="button" data-act="new" title="ابدأ من جديد">جديد</button>
+        <button type="button" data-act="replay" title="أعد نفس التوزيعة">إعادة</button>
+        <button type="button" data-act="manual" title="توزيع يدوي">يدوي</button>
+        <button type="button" data-act="history" title="السجل الكامل">السجل</button>
+        <button type="button" data-act="fullscreen" class="fs" title="الطاولة تملأ الشاشة" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>ملء الشاشة</span></button>
+        <button type="button" data-act="custom" title="إعدادات الصفحة: السرعة، الشرح، القطع وأماكنها" class="gear set"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
+      </div>
+    </div>
+    <div class="seat" id="seat2"></div>
+    <div class="seat" id="seat3"></div>
+    <div class="seat" id="seat1"></div>
+    <div class="chainbox" id="chainbox"><div class="chain" id="chain"></div></div>
+    <div class="endsbar" id="endsbar"></div>
+    <div class="handbox" id="handbox">
+      <div class="mine-h"><b class="me">إيدك</b><span id="handinfo"></span></div>
+      <div class="hand" id="hand"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+    <div id="widgets"></div>
+    <div id="callout" class="callout" hidden></div>
+    <div id="endov" class="endov" hidden></div>
+    <div class="editbar" id="editbar" hidden>وضع الترتيب: اسحب أي قطعة من عنوانها. <button type="button" data-act="edit-done" class="pri">تم</button></div>
+  </div>
+  <div class="wlist" id="wlist-narrow"></div>
+
+  <aside id="drawer" class="drawer" hidden aria-label="السجل الكامل">
+    <div class="dh"><b>السجل الكامل</b><select id="d-round" aria-label="اختر الكيم"></select><button type="button" data-act="d-close" aria-label="سكّر السجل">✕</button></div>
+    <div class="db"><div id="dfeed" class="feed"></div></div>
+  </aside>
+
+  <div id="manual" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-labelledby="m-title">
+      <h3 id="m-title">توزيع يدوي</h3>
+      <p class="muted">اختر لاعب، ثم اضغط على الأحجار اللي تريدها بإيده. اضغط مرة ثانية على الحجر حتى ترجعه عشوائي. اللي تتركه بدون صاحب يتوزع بالحظ.</p>
+      <div class="who" id="m-who"></div>
+      <div class="cg mgrid" id="m-grid"></div>
+      <label for="m-start">منو يبدأ
+        <select id="m-start">
+          <option value="d66">حامل الدوشيش (أول كيم)</option>
+          <option value="0">أنت، فتح حر</option>
+          <option value="1">يمينك، فتح حر</option>
+          <option value="2">صاحبك، فتح حر</option>
+          <option value="3">يسارك، فتح حر</option>
+        </select>
+      </label>
+      <p id="m-err" class="err" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="pri" data-act="m-go">ابدأ الكيم</button>
+        <button type="button" data-act="m-clear">امسح الكل</button>
+        <button type="button" data-act="m-close">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="custom" class="modal" hidden>
+    <div class="modal-box wide" role="dialog" aria-labelledby="c-title">
+      <div class="mhead"><h3 id="c-title">إعدادات الصفحة</h3><button type="button" class="pri" data-act="c-close">تم</button></div>
+      <nav class="snav" aria-label="أقسام الإعدادات"><a href="#s-speed">السرعة واللعب</a><a href="#s-text">شرح النزلات</a><a href="#s-pieces">القطع وأماكنها</a><a href="#s-look">الشكل</a></nav>
+
+      <section id="s-speed" class="sset"><h4>السرعة واللعب</h4>
+      <div class="toggles col">
+        <label for="t-speed">سرعة اللاعبين
+          <select id="t-speed"><option value="3500">بطيئة جداً</option><option value="2200">هادئة</option><option value="1100">عادية</option><option value="450">سريعة</option></select>
+        </label>
+        <label><input type="checkbox" id="t-stepMode"> خطوة بخطوة: اللعب يوقف بعد كل نزلة لحد ما أضغط «التالي»</label>
+        <label><input type="checkbox" id="t-autoAdvice"> اكشف رأي المدرّب مباشرة بدون «فكّر أول»</label>
+        <label><input type="checkbox" id="t-handPct"> اعرض نسبة الفوز فوق أحجار إيدك</label>
+        <label><input type="checkbox" id="t-ghosts"> اعرض اللعبات المقترحة على الطاولة</label>
+        <label><input type="checkbox" id="t-openHands"> اكشف أحجار الجميع</label>
+        <label><input type="checkbox" id="t-autoplay"> المدرّب يلعب عني</label>
+      </div></section>
+
+      <section id="s-text" class="sset"><h4>شرح النزلات</h4>
+      <div class="toggles col">
+        <label for="t-cpos">مكان الشرح
+          <select id="t-cpos"></select>
+        </label>
+        <label for="t-callout">متى يختفي الشرح
+          <select id="t-callout"><option value="-1">لما أضغط على الطاولة أو «تم»</option><option value="0">لما تصير النزلة الجاية</option><option value="3">بعد 3 ثواني</option><option value="5">بعد 5 ثواني</option><option value="8">بعد 8 ثواني</option></select>
+        </label>
+        <label><input type="checkbox" id="t-textOnly"> الشرح نص فقط بدون لوحة</label>
+      </div></section>
+
+      <section id="s-pieces" class="sset"><h4>القطع وأماكنها</h4>
+      <p class="muted">لكل قطعة: ثابتة تبقى ظاهرة، عند المرور تنطوي لعنوان وتنفتح لما تمرّ عليها، ومخفية تختفي. المكان تختاره من القائمة، أو تضغط «رتّب القطع» وتسحبها بيدك.</p>
+      <div class="presets"><span>ترتيبات جاهزة:</span>
+        <button type="button" data-preset="priority">الأولوية (المقترح)</button>
+        <button type="button" data-preset="all">الكل ظاهر</button>
+        <button type="button" data-preset="clean">اللعب النظيف</button>
+        <button type="button" data-preset="study">التحليل</button>
+      </div>
+      <div class="scroll"><table class="lt" id="c-table"></table></div>
+      <div class="presets">
+        <button type="button" class="pri" data-act="edit">رتّب القطع بالسحب</button>
+        <button type="button" data-act="reset-pos">رجّع الأماكن الافتراضية</button>
+      </div></section>
+
+      <section id="s-look" class="sset"><h4>الشكل</h4>
+      <label for="t-alpha" class="alpha">عتامة الشرح والقطع فوق الطاولة: <b id="t-alpha-v"></b>
+        <input type="range" id="t-alpha" min="20" max="100" step="5">
+      </label>
+      <p class="muted">كل ما قلّت النسبة، صارت أشفّ وتبين الأحجار من تحتها.</p></section>
+
+      <div class="modal-actions"><button type="button" class="pri" data-act="c-close">تم</button></div>
+    </div>
+  </div>
+
+  <div id="chooser" class="chooser" hidden role="dialog" aria-label="اختر الطرف"></div>
+</section>
+
+<!-- ===================== مختبر العينات ===================== -->
+<section id="v-lab" class="view" hidden>
+  <div class="prose-head">
+    <h2>مختبر العينات العشوائية</h2>
+    <p>كل ضغطة تعطيك يد جديدة من الأيادي الممكنة، مع قراءتها: شنو نوعها، شنو تفتح بها، وشلون ترد على الدوشيش. كرّر حتى تصير القراءة عادة.</p>
+  </div>
+  <div class="labbar">
+    <button type="button" class="pri" data-act="lab-new">عينة جديدة</button>
+    <label><input type="checkbox" id="lab-openh"> اكشف أيادي الباقين</label>
+    <small id="lab-seed"></small>
+  </div>
+  <div class="labtop">
+    <div class="panel">
+      <h3>اليد</h3>
+      <div class="hand static" id="lab-hand"></div>
+      <div id="lab-others" class="others"></div>
+    </div>
+    <div class="panel">
+      <h3>كم عندك من كل رقم</h3>
+      <div class="lbars" id="lab-bars"></div>
+      <ul class="notes" id="lab-notes"></ul>
+    </div>
+  </div>
+  <div class="labcols">
+    <div class="panel">
+      <h3>لو أنت اللي تفتح</h3>
+      <p class="muted">يعني فزت بالكيم السابق أو قفلته، وتنزّل أي حجر تريده.</p>
+      <div id="lab-open"></div>
+      <button type="button" data-act="lab-play">العب هذه اليد بالمحاكي وأنت الفاتح</button>
+    </div>
+    <div class="panel">
+      <h3>لو هذا أول كيم</h3>
+      <div id="lab-66"></div>
+      <button type="button" data-act="lab-play66">العب هذه التوزيعة كأول كيم</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الاحتمالات ===================== -->
+<section id="v-odds" class="view" hidden>
+  <div class="prose-head">
+    <h2>جداول الاحتمالات</h2>
+    <p>القسم الأول حساب دقيق من عدّ كل الأيادي الممكنة (1,184,040 يد). القسم الأخير أرقام من كيمات لعبها اللاعبون الآليون، وهي تقريبية.</p>
+  </div>
+  <div class="oddsgrid">
+    <div class="panel">
+      <h3>كم حجر يطلعلك من الرقم الواحد</h3>
+      <div id="od-suit"></div>
+      <p class="muted">نفس النسب بالضبط لعدد الجفتات بإيدك، لأن الجفتات 7 والرقم الواحد على 7 أحجار.</p>
+    </div>
+    <div class="panel">
+      <h3>أطول رقم بإيدك</h3>
+      <div id="od-long"></div>
+      <p class="muted">يعني أكثر رقم مكرر عندك. ثلثين الأيادي أطول رقم بيها 3، فاليد اللي بيها 4 من رقم تعتبر قوية.</p>
+    </div>
+    <div class="panel">
+      <h3>أرقام ناقصة من إيدك</h3>
+      <div id="od-miss"></div>
+      <p class="muted">أكثر من نص الأيادي ناقصها رقم واحد على الأقل. الرقم الناقص هو نقطة ضعفك بالكيم.</p>
+    </div>
+    <div class="panel wide">
+      <h3>إذا الطرفين على رقمك: شكد احتمال اللي بعدك يقول ماكو؟</h3>
+      <p class="muted">بداية الكيم، قبل ما ينزل من الرقم شي غير اللي بإيدك. مثال: فتحت بجفتة رقم عندك منه 4.</p>
+      <div class="scroll" id="od-void"></div>
+    </div>
+    <div class="panel wide" id="calc">
+      <h3>حاسبة «ماكو» لأي لحظة بالكيم</h3>
+      <p class="muted">بالعدّ وحده، بدون قراءة أسلوب اللعب. حرّك المؤشرات حسب الموقف اللي أمامك.</p>
+      <div class="calc">
+        <label for="c-u">أحجار مو ظاهرة (مو على الطاولة ومو بإيدك): <b id="c-u-v"></b><input type="range" id="c-u" min="3" max="21" value="21"></label>
+        <label for="c-r">منها يركب على الطرفين: <b id="c-r-v"></b><input type="range" id="c-r" min="0" max="12" value="4"></label>
+        <label for="c-h">أحجار اللاعب اللي تسأل عنه: <b id="c-h-v"></b><input type="range" id="c-h" min="1" max="7" value="7"></label>
+      </div>
+      <p class="calc-out" id="c-out"></p>
+    </div>
+    <div class="panel wide">
+      <h3>أرقام من <span data-stat="rounds"></span> كيم لعبها اللاعبون الآليون</h3>
+      <div class="scroll"><table class="numt wide">
+        <tbody>
+          <tr><th>الكيم ينتهي بخلاص لاعب</th><td><b data-stat="dom"></b></td><th>ينتهي بقفلة</th><td><b data-stat="block"></b></td></tr>
+          <tr><th>الفريق الفاتح يفوز (فتح حر)</th><td><b data-stat="freeWin"></b></td><th>الفريق الفاتح يفوز (دوشيش إجباري)</th><td><b data-stat="firstWin"></b></td></tr>
+          <tr><th>اللي يخلّص هو الفاتح نفسه</th><td><b data-stat="seat0"></b></td><th>اللي بعده (خصم)</th><td><b data-stat="seat1"></b></td></tr>
+          <tr><th>صاحب الفاتح</th><td><b data-stat="seat2"></b></td><th>اللي قبل الفاتح (خصم)</th><td><b data-stat="seat3"></b></td></tr>
+          <tr><th>معدل «ماكو» بالكيم</th><td><b data-stat="passes"></b></td><th>معدل نقاط الفوز بالكيم</th><td><b data-stat="ptsWin"></b></td></tr>
+          <tr><th>القافل فريقه يفوز بالقفلة</th><td><b data-stat="blockerWin"></b></td><th>يخسرها</th><td><b data-stat="blockerLose"></b></td></tr>
+          <tr><th>أقل لاعب بالقفلة هو القافل نفسه</th><td><b data-stat="lowB"></b></td><th>أقل لاعب هو صاحب القافل</th><td><b data-stat="lowP"></b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">اللاعبون الآليون يحسبون قبل ما يقفلون، فنسبة نجاح القفلة عندهم أعلى من لاعب يقفل بدون حساب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الدليل ===================== -->
+<section id="v-guide" class="view" hidden>
+<article class="guide">
+  <h2>الدليل المرجعي</h2>
+  <p class="lead">هذا الدليل مبني على قواعدك، وكل نسبة بيه إما حساب دقيق أو مأخوذة من <span data-stat="rounds"></span> كيم لعبها المحرك. اقرأ قسم، ثم جرّبه بالمحاكي بنفس اليوم.</p>
+
+  <nav class="toc" aria-label="محتويات الدليل">
+    <a href="#g-check">قائمة الفحص</a><a href="#g-rules">القواعد</a><a href="#g-count">العدّ</a><a href="#g-tempo">اليد</a><a href="#g-seat">موقعك</a><a href="#g-read">قراءة النزلات</a><a href="#g-open">الفتح</a><a href="#g-66">الدوشيش</a><a href="#g-partner">التوصيل</a><a href="#g-dbl">الجفتات</a><a href="#g-block">القفلة</a><a href="#g-end">نهاية الكيم</a><a href="#g-err">أخطاء شائعة</a><a href="#g-about">دقة المدرّب</a>
+  </nav>
+
+  <section id="g-check" class="box">
+    <h3>قائمة الفحص قبل كل نزلة</h3>
+    <ol>
+      <li><b>منو قال ماكو، وعلى شنو؟</b> هذه المعلومة الوحيدة المؤكدة. كل قرار يبدأ منها.</li>
+      <li><b>شكد باقي من رقمَي الطرفين؟</b> سبعة ناقص اللي نزل ناقص اللي بإيدك.</li>
+      <li><b>اليد عند منو؟</b> إذا عند فريقك احمِها، وإذا عند الخصم اكسرها بـ«ماكو».</li>
+      <li><b>شنو أترك ليمينك، وشنو يحتاج صاحبي؟</b> الطرفين اللي تتركهم يواجهون يمينك أول، ثم واحد منهم يوصل لصاحبك.</li>
+      <li><b>إذا انقفلت هسه، منو أقل واحد؟</b> إذا مو أنت ولا صاحبك، نزّل الثقيل.</li>
+    </ol>
+  </section>
+
+  <section id="g-rules">
+    <h3>القواعد المعتمدة</h3>
+    <ul>
+      <li>أربعة لاعبين، كل متقابلين فريق. 28 حجر، 7 لكل لاعب، وما كو سحب.</li>
+      <li>الدور عكس عقارب الساعة: أنت، ثم يمينك، ثم صاحبك، ثم يسارك.</li>
+      <li>أول كيم يفتحه حامل <span data-t="6-6"></span> الدوشيش، وينزله إجباري.</li>
+      <li>بعدها يفتح اللي خلّص أحجاره بالكيم السابق، بأي حجر يريده.</li>
+      <li>اللي عنده حجر يركب لازم يلعب. اللي ما عنده يقول <b>ماكو</b> ويروح دوره.</li>
+      <li>أول من يخلّص أحجاره يفوز، وفريقه يأخذ مجموع الباقي بإيد الخصمين الاثنين.</li>
+      <li><b>القفلة:</b> إذا ما بقى أحد يكدر يلعب. يفوز فريق اللاعب صاحب أقل نقاط منفرداً، ويأخذ مجموع أحجار الخصمين. إذا تعادل أقل لاعبين وهم من فريقين مختلفين، ما تنحسب نقاط.</li>
+      <li>اللي قفل هو اللي يبدأ الكيم الجاي دائماً، حتى لو مو صاحب أقل نقاط.</li>
+      <li>اللعب إلى 151.</li>
+    </ul>
+  </section>
+
+  <section id="g-count">
+    <h3>العدّ: أساس كل شي</h3>
+    <p>كل رقم موجود على 7 أحجار بالضبط: ستة مع الأرقام الثانية وجفتته. الشش مثلاً: <span data-t="0-6"></span> <span data-t="1-6"></span> <span data-t="2-6"></span> <span data-t="3-6"></span> <span data-t="4-6"></span> <span data-t="5-6"></span> <span data-t="6-6"></span>.</p>
+    <p class="formula">الباقي عند غيرك = 7 − اللي نزل على الطاولة − اللي بإيدك</p>
+    <ul>
+      <li><b>الباقي 0 وعندك منه:</b> الرقم ملكك. الطرف اللي عليه هذا الرقم ما يلعب عليه غيرك.</li>
+      <li><b>الباقي 0 وما عندك منه:</b> الطرف ميت. إذا الطرفين ماتوا صارت قفلة.</li>
+      <li><b>الباقي 1 أو 2:</b> احتمال «ماكو» عالي. اسأل: منو ممكن يكون عنده؟ واشطب اللي قال ماكو على هذا الرقم.</li>
+      <li>مجموع نقاط الطقم كله 168، فمعدل اليد 42 نقطة.</li>
+    </ul>
+    <p>بالمحاكي، افتح تبويب «العدّ» بلوحة المدرّب وقارن عدّك بالجدول بعد كل نزلة. الهدف أن تعدّ الطرفين بدون ما تنظر.</p>
+  </section>
+
+  <section id="g-tempo">
+    <h3>اليد: منو يخلّص أول</h3>
+    <p>كل لاعب عنده 7 أحجار. إذا ما قال أحد ماكو، الفاتح ينزّل حجره السابع قبل الكل ويفوز. هذه الأفضلية نسميها <b>اليد</b>. كل «ماكو» ينقل اليد: اللي يقول ماكو يتأخر نزلة عن الباقين.</p>
+    <ul>
+      <li>بالكيمات اللي لعبها المحرك، الفريق الفاتح فاز بـ<b data-stat="freeWin"></b> من الكيمات بالفتح الحر، وبـ<b data-stat="firstWin"></b> لما كان الفتح بالدوشيش الإجباري.</li>
+      <li>من الكيمات اللي انتهت بخلاص لاعب: الفاتح نفسه خلّص بـ<b data-stat="seat0"></b>، واللي بعده بـ<b data-stat="seat1"></b>، وصاحب الفاتح بـ<b data-stat="seat2"></b>، واللي قبله بـ<b data-stat="seat3"></b>.</li>
+      <li>أول فريق يقول ماكو يدفع الثمن: إذا كان فريق الفاتح هو اللي قال ماكو أول، نسبة فوزه تنزل إلى <b data-stat="fpSame"></b>. وإذا كان الخصم هو اللي قال ماكو أول، ترتفع إلى <b data-stat="fpOther"></b>.</li>
+    </ul>
+    <p><b>الخلاصة:</b> إذا اليد عند فريقك، هدفك أن ما يقول أحد منكم ماكو. إذا اليد عند الخصم، هدفك أن تخلّي صاحب اليد يقول ماكو. شريط الحالة بالمحاكي يكتب لك «اليد عند» بكل لحظة.</p>
+  </section>
+
+  <section id="g-seat">
+    <h3>موقعك على الطاولة</h3>
+    <ul>
+      <li><b>يمينك يلعب بعدك مباشرة.</b> الطرفين اللي تتركهم هم بالضبط اللي يواجههم. أنت اللي تتحكم به.</li>
+      <li><b>يسارك يلعب قبلك.</b> هو اللي يختار شنو يواجهك. لا تتوقع منه هدية.</li>
+      <li><b>صاحبك يلعب بعد يمينك.</b> يمينك يغيّر طرف واحد بالكثير، فواحد من الطرفين اللي تتركهم يوصل لصاحبك غالباً.</li>
+    </ul>
+    <p class="formula">النزلة المثالية: طرفين يمينك ما عنده منهم، وصاحبك عنده.</p>
+    <p>لما يمينك يقول ماكو، صاحبك يشوف نفس الطرفين اللي تركتهم أنت. هنا تظهر قيمة معرفتك برقم صاحبك.</p>
+  </section>
+
+  <section id="g-read">
+    <h3>شلون تقرأ كل نزلة</h3>
+    <p>كل حجر ينزل يجاوب سؤالين: شنو كان يكدر يلعب وما لعبه؟ وليش اختار هذا بالذات؟ النسب التالية تقارن الواقع بالمحاكاة مع «العدّ وحده»، حتى تشوف شكد تضيف القراءة.</p>
+    <div class="scroll"><table class="numt wide readt">
+      <thead><tr><th>اللي صار</th><th>شنو تستنتج</th><th>بالواقع</th><th>العدّ وحده</th></tr></thead>
+      <tbody>
+        <tr><th>قال ماكو</th><td>ما عنده أي حجر من رقمَي الطرفين</td><td><b>100%</b></td><td>—</td></tr>
+        <tr><th>فتح حر بجفتة</th><td>عنده غيرها من نفس الرقم (بمعدل <span data-stat="odC"></span> حجر)</td><td><b data-stat="odT"></b></td><td data-stat="odB"></td></tr>
+        <tr><th>كشف رقم جديد</th><td>عنده غيره من نفس الرقم</td><td><b data-stat="exT"></b></td><td data-stat="exB"></td></tr>
+        <tr><th>ربّع الطاولة (الطرفين نفس الرقم)</th><td>عنده غيره من هذا الرقم</td><td><b data-stat="sqT"></b></td><td data-stat="sqB"></td></tr>
+        <tr><th>غطّى رقم صاحبه وترك رقم الخصم</th><td>ما عنده من الرقم اللي تركه</td><td><b data-stat="cpT"></b></td><td data-stat="cpB"></td></tr>
+        <tr><th>غطّى رقم الخصم وترك رقم صاحبه</th><td>ما عنده من رقم صاحبه</td><td><b data-stat="spT"></b></td><td data-stat="spB"></td></tr>
+        <tr><th>الجفتة كانت تركب وما نزّلها</th><td>الجفتة عنده</td><td><b data-stat="sdT"></b></td><td data-stat="sdB"></td></tr>
+        <tr><th>نزّل الدوشيش بأول كيم</th><td>لا شي. النزلة إجبارية</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>أقوى قراءة بعد «ماكو»:</b> لاعب غطّى رقم صاحبه. اللاعب الطبيعي يحمي رقم صاحبه، فإذا غطّاه فغالباً ما عنده من الطرف الثاني.</li>
+      <li><b>الجفتة المسكوت عنها:</b> الكل يحب يتخلص من الجفتة. إذا الطرف مفتوح على رقمها مرتين وما نزلت من لاعب، اشطبها من حسابه تقريباً.</li>
+      <li><b>اللي يختار طرف ويترك الثاني:</b> حتى لو ترك رقم صاحبه، احتمال أنه ما عنده من المتروك أعلى من المعتاد.</li>
+      <li>باللعب الحقيقي أكو قراءة ما يشوفها المحاكي: التردد. اللي يفكر طويلاً عنده أكثر من خيار، واللي ينزّل فوراً غالباً مجبور.</li>
+    </ul>
+    <p class="muted">هذه النسب من لاعبين آليين يلعبون بمنطق سليم. اللاعب الحقيقي قد يختلف، فاعتبرها اتجاه مو قانون، وعدّلها حسب معرفتك بخصمك.</p>
+  </section>
+
+  <section id="g-open">
+    <h3>الفتح: شنو تنزّل أول</h3>
+    <p>بالفتح الحر، افتح من <b>أقوى رقم بإيدك، والأفضل بجفتته</b>. الجفتة تخلّي الطرفين على رقمك، وما تكشف رقم ثاني للخصم، وتخلّصك من حجر صعب التصريف.</p>
+    <ul>
+      <li>المحرك فتح بجفتة بـ<b data-stat="openDbl"></b> من المرات، ومن أطول رقم بإيده بـ<b data-stat="openLong"></b>.</li>
+      <li>اللي فتح بجفتة رقم عنده منه 4 أو أكثر، فريقه فاز بـ<b data-stat="d4win"></b>. واللي عنده منه 3 أو أقل فاز بـ<b data-stat="d23win"></b>.</li>
+      <li>شوف جدول «إذا الطرفين على رقمك» بقسم الاحتمالات: مع 4 من الرقم يمينك يقول ماكو 27% من المرات، ومع 5 يصير 43%.</li>
+    </ul>
+    <p><b>إذا ما عندك جفتة رقمك القوي:</b> افتح بالحجر اللي يجمع أقوى رقمين عندك، حتى يبقى عندك رد على الطرفين.</p>
+    <p><b>لا تفتح برقم ما عندك غيره.</b> تهدي الطرف للخصم من أول نزلة. الاستثناء الوحيد جفتة يتيمة ثقيلة تريد تتخلص منها وإيدك أصلاً للسند.</p>
+    <p>جرّب بمختبر العينات: قبل ما تقرأ ترتيب المدرّب، قرر أنت شنو تفتح.</p>
+  </section>
+
+  <section id="g-66">
+    <h3>أول كيم والدوشيش</h3>
+    <ul>
+      <li><b>الدوشيش بإيدك:</b> تنزله إجباري، فلا أحد يستنتج منه قوة. بعدها شوف كم شش بقى عندك: هذا يحدد إذا الشش رقمك أو مجرد صدفة.</li>
+      <li><b>يسارك فتح به ودورك:</b> تنزّل شش، والنص الثاني من حجرك يصير هو الرقم المكشوف. اختر الشش اللي نصه الثاني أقوى رقم عندك، حتى ترجع عليه.</li>
+      <li><b>ما عندك شش:</b> تقول ماكو من أول نزلة، واليد تروح. الكل يعرف هسه أنك بدون شش، فتوقع أن الخصم يرجّع الشش عليك كل ما يكدر.</li>
+      <li><b>صاحبك فتح به:</b> لا تعتبر الشش رقمه. انتظر أول نزلة اختيارية منه حتى تعرف رقمه الحقيقي.</li>
+    </ul>
+    <p>تمرين «الرد على الدوشيش» بالمحاكي يعطيك هذا الموقف مرة بعد مرة.</p>
+  </section>
+
+  <section id="g-partner">
+    <h3>التوصيل: اللعب لصاحبك</h3>
+    <p>التوصيل يعني أن تخلّي على الطاولة رقم صاحبك يكدر يلعب عليه، وتمنع الخصم من قتله.</p>
+    <ol>
+      <li><b>اعرف رقمه.</b> اللي فتح به فتحاً حراً، أو اللي كشفه ورجع عليه. وبالعكس: اللي قال عليه ماكو لا تخلّيه على الطاولة أبداً إذا تكدر.</li>
+      <li><b>لا تغطي رقمه.</b> إذا الطرفين رقم صاحبك ورقم الخصم، العب على رقم الخصم.</li>
+      <li><b>رجّعله رقمه.</b> إذا الخصم غطّاه وعندك حجر يكشفه من جديد، هذا غالباً أحسن نزلة.</li>
+      <li><b>اقرأ اللي تركه.</b> إذا صاحبك غطّى رقمك أنت، فغالباً ما عنده من الطرف الثاني. لا تزعل، وساعده.</li>
+    </ol>
+    <h4>متى تلعب لنفسك بدل صاحبك</h4>
+    <p>التوصيل مو قاعدة مطلقة. بكل كيم واحد منكم هو <b>صاحب اللعب</b> والثاني يسنده. أنت صاحب اللعب إذا:</p>
+    <ul>
+      <li>عندك 4 أو أكثر من رقم، والباقي منه عند غيرك قليل.</li>
+      <li>اليد عندك أنت، وأحجارك أقل أو مساوية لصاحبك.</li>
+      <li>صاحبك قال ماكو أكثر من مرة، أو واضح أنه محصور.</li>
+    </ul>
+    <p>إذا ما متأكد، المدرّب يحسبها بالأرقام: يجرّب اللعبتين على مئات التوزيعات الممكنة ويعطيك الفرق بالنقاط. لما تشوف «تغطي رقم صاحبك» مكتوبة كعيب واللعبة مع ذلك هي الأولى، فهذه حالة أنت بيها صاحب اللعب.</p>
+    <h4>صاحبك بقى له حجر أو حجرين</h4>
+    <p>هنا تنسى إيدك. افتح تبويب «تخمين الأيادي» بلوحة المدرّب: يعطيك أرجح أحجار صاحبك، أرجح تركيبة كاملة لإيده، وأحسن رقم توصله. خلّي الطاولة على أكثر رقمين محتملين عنده، حتى لو خسرت أنت نزلة.</p>
+    <p>وجرّب تخمّن أنت أول: اشطب كل حجر بيه رقم قال عليه ماكو، واشطب اللي نزل واللي بإيدك، ثم رجّح من الباقي الرقم اللي كشفه أو رجع عليه. بعدها قارن تخمينك بالتبويب.</p>
+  </section>
+
+  <section id="g-dbl">
+    <h3>الجفتات</h3>
+    <p>الجفتة تركب على رقم واحد فقط، فهي أصعب حجر تصريفاً. وإذا ماتت بإيدك تنحسب عليك كاملة بالقفلة: <span data-t="6-6"></span> 12 نقطة، <span data-t="5-5"></span> 10 نقاط.</p>
+    <ul>
+      <li><b>جفتة يتيمة</b> (ما عندك غيرها من رقمها): نزّلها بأول فرصة.</li>
+      <li><b>جفتة رقمك القوي:</b> سلاح. افتح بها، أو خلّيها حتى تكرر رقمك بدون ما تكشف رقم جديد.</li>
+      <li><b>راقب موتها:</b> إذا نزل 5 من رقمها وما نزلت، فما بقى لها إلا فرصة واحدة. إذا نزل 6، ماتت.</li>
+      <li>يد بـ3 جفتات أو أكثر تطلع 22% من المرات. شوف التوزيع بقسم الاحتمالات.</li>
+    </ul>
+  </section>
+
+  <section id="g-block">
+    <h3>القفلة</h3>
+    <p>بقواعدك القفلة تنحسب على <b>أقل لاعب منفرد</b>، مو على مجموع الفريق. فالقفلة سباق على أخف يد على الطاولة، وصاحبك ممكن يكون هو الفائز بها مو أنت.</p>
+    <h4>الحساب قبل ما تقفل</h4>
+    <ol>
+      <li><b>نقاطك بعد القفلة:</b> اجمع اللي يبقى بإيدك.</li>
+      <li><b>الباقي عند الثلاثة:</b> 168 − مجموع الطاولة − إيدك.</li>
+      <li><b>منو ممكن يكون أخف منك من الخصمين؟</b> هنا تجي القراءة: اللي بقى له حجر واحد خطر. اللي نزّل ثقيله مبكر خطر. اللي محشور بجفتات ميتة ثقيل.</li>
+      <li><b>وصاحبك؟</b> إذا هو أخف من الخصمين تفوزون حتى لو أنت ثقيل.</li>
+    </ol>
+    <p>المدرّب يسوي نفس الحساب لكن على كل التوزيعات الممكنة، موزونة بقراءة لعب كل لاعب: ليش نزّل هذا الحجر ومو غيره، وشنو يعني هذا عن الباقي بإيده. فيعطيك «القفلة تنجح بكذا بالمئة».</p>
+    <div class="scroll"><table class="numt wide">
+      <thead><tr><th>نقاط القافل لحظة القفلة</th><th>عدد القفلات</th><th>فريق القافل يفوز</th></tr></thead>
+      <tbody id="st-blockpips"></tbody>
+    </table></div>
+    <ul>
+      <li><b data-stat="block"></b> من الكيمات انتهت بقفلة، ومعدل نقاط أقل لاعب فيها <b data-stat="lowPips"></b> فقط. الجدول يبيّن: كلما خفّت إيد القافل ارتفع النجاح. والقفلات بإيد ثقيلة نجحت أيضاً لأن المحرك ما يقفل بها إلا لما الحساب يقول أن صاحبه خفيف أو الخصمين أثقل.</li>
+      <li>أقل لاعب كان القافل نفسه بـ<b data-stat="lowB"></b> من القفلات، وصاحبه بـ<b data-stat="lowP"></b>.</li>
+      <li><b>القافل يبدأ الكيم الجاي دائماً.</b> هذا ربح فوق النقاط: البداية تعطي فريقك تقريباً <b data-stat="freeDiff"></b> نقاط زيادة بالمعدل بالكيم الجاي. فالقفلة المتعادلة تقريباً تبقى لصالحك.</li>
+    </ul>
+    <h4>لا تقفل إذا</h4>
+    <ul>
+      <li>تكدر تخلّص أنت بنزلة أو نزلتين. الخلاص يأخذ كل أحجار الخصمين بدون مخاطرة.</li>
+      <li>خصم بقى له حجر واحد خفيف وما متأكد أنك أخف منه.</li>
+    </ul>
+    <h4>الدفاع ضد قفلة الخصم</h4>
+    <p>لما تشوف رقم نزل منه 5 أو 6 ويقترب يصير على الطرفين، افترض أن القفلة جاية ونزّل أثقل حجر عندك، حتى لو مو أحسن نزلة تكتيكياً.</p>
+  </section>
+
+  <section id="g-end">
+    <h3>نهاية الكيم</h3>
+    <ul>
+      <li>لما يبقى 8 إلى 10 أحجار مو ظاهرة، الموقف غالباً ينحسب بالكامل. المحاكي يكتب لك «تعداد كل التوزيعات الممكنة» بدل «محاكاة».</li>
+      <li><b>عدّ النزلات:</b> كم حجر بقى لكل لاعب، ومنو دوره. اللي أحجاره أقل وما راح يقول ماكو هو اللي يخلّص.</li>
+      <li><b>خصم بقى له حجر واحد:</b> اشطب كل حجر بيه رقم قال عليه ماكو، وكل حجر نزل أو بإيدك. الباقي قليل. خلّي الطرفين على أرقام مو بيها. تبويب «تخمين الأيادي» يعرض لك نفس الحصر لكل لاعب تحت عنوان «شنو تحرمه منه».</li>
+      <li><b>الحجر الأخير من الرقم (الباب):</b> إذا بإيدك آخر حجر من رقم على الطرف، أنت تقرر متى ينفتح ومتى ينقفل. لا تنزله إلا بوقته.</li>
+    </ul>
+    <p>تمرينَي «نهاية الكيم» و«الخصم قريب يخلّص» يركزون على هذه اللحظات.</p>
+  </section>
+
+  <section id="g-err">
+    <h3>أخطاء شائعة</h3>
+    <ul>
+      <li>تنسى على شنو قال اللاعب ماكو، وترجع تفتحله غير الرقم وتترك له مخرج.</li>
+      <li>تغطي رقم صاحبك حتى تنزّل حجر ثقيل، وتكسر له يده.</li>
+      <li>تحتفظ بجفتة يتيمة لآخر الكيم.</li>
+      <li>تفتح رقم ما عندك منه غير حجر واحد.</li>
+      <li>تقفل وأنت تحسب مجموع الفريق، والقاعدة عندك أقل لاعب منفرد.</li>
+      <li>تلعب إيدك وحدها، وما تسأل نفسك: الطرف اللي أتركه يوصل لمنو؟</li>
+    </ul>
+  </section>
+
+  <section id="g-about">
+    <h3>شلون يحسب المدرّب، وشكد تثق به</h3>
+    <ol>
+      <li><b>العدّ الدقيق:</b> يحسب عدد كل التوزيعات الممكنة للأحجار المخفية اللي ما تخالف أي «ماكو»، ومنها يطلع احتمال مكان كل حجر. هذا حساب صحيح رياضياً.</li>
+      <li><b>قراءة اللعب:</b> يعطي كل توزيعة وزن حسب السؤال: لو كانت هذه أحجاره فعلاً، هل كان يلعب نفس اللي لعبه؟ التوزيعات اللي تفسّر لعب اللاعبين ترتفع، والباقي ينزل.</li>
+      <li><b>التجربة:</b> كل لعبة ممكنة إلك يجرّبها على مئات التوزيعات المرجّحة ويكمل الكيم للنهاية، ثم يقارن النتائج.</li>
+    </ol>
+    <p>فحصت دقة الاحتمالات على كيمات كاملة: لما المدرّب يقول 35% يطلع الواقع 34%، ولما يقول 75% يطلع 80%. يعني أرقامه متحفظة شوية وما تبالغ.</p>
+    <p>وفحصت قيمة قراءة اللعب بمواجهة مباشرة على 4,000 كيم: المحرك وهو يقرأ اللعب فاز بـ56% من الكيمات، مقابل 42% لنفس المحرك وهو يعدّ فقط. فالقراءة تفرق فعلاً، مو بس العدّ.</p>
+    <p><b>حدوده:</b> قراءة اللعب مبنية على لاعب منطقي. ضد لاعب عشوائي أو مخادع تضعف، فارجع وقتها للعدّ وحده (السطر الرمادي تحت كل حجر). والترتيب بين لعبتين الفرق بينهم أقل من نقطتين مو حكم نهائي.</p>
+  </section>
+</article>
+</section>
+</main>
+<footer class="foot">الأرقام الدقيقة من عدّ كل الأيادي الممكنة. أرقام المحاكاة من كيمات لعبها المحرك وتتغير قليلاً من تشغيل لآخر.</footer>
+
+<script>window.STATS={"sim":{"rounds":16000,"first":{"n":4000,"win":2124,"tie":54,"diff":6948},"free":{"n":12000,"win":6904,"tie":170,"diff":59373},"dom":11291,"block":4709,"blockTie":224,"blockerWin":3411,"blockerLose":1074,"passes":63472,"noPass":540,"noPassStarterOut":164,"seat":[4469,2581,2205,2036],"openDbl":9515,"openN":12000,"openLongest":8713,"bySuit":{"d4":{"n":1596,"win":952,"tie":17,"diff":9676},"d2":{"n":3206,"win":1786,"tie":40,"diff":12475},"d3":{"n":4226,"win":2394,"tie":62,"diff":19097},"d5":{"n":219,"win":160,"tie":0,"diff":3146},"n3":{"n":1523,"win":854,"tie":36,"diff":6176},"n4":{"n":726,"win":460,"tie":8,"diff":5652},"n5":{"n":71,"win":53,"tie":0,"diff":1353},"n2":{"n":163,"win":87,"tie":4,"diff":626},"d1":{"n":262,"win":152,"tie":3,"diff":1030},"d6":{"n":6,"win":4,"tie":0,"diff":83},"n1":{"n":1,"win":1,"tie":0,"diff":21},"n6":{"n":1,"win":1,"tie":0,"diff":38}},"byType":{"dbl":{"n":9515,"win":5448,"tie":122,"diff":45507},"non":{"n":2485,"win":1456,"tie":48,"diff":13866}},"expose":{"n":263367,"truth":194111,"base":165904.40166429948},"openDblMore":{"n":9515,"truth":9253,"base":7770.727982164221,"cnt":17352},"coverPartner":{"n":43302,"truth":24797,"base":14909.297168192978},"supportPartner":{"n":54951,"truth":23947,"base":18756.91015825066},"skipDbl":{"n":243419,"truth":32668,"base":66549.81773563928},"square":{"n":28423,"truth":18298,"base":14410.640516830254},"ptsWin":332029,"ptsWinN":15776,"blockLowPips":26657,"blockLowN":4709,"noPassDom":164,"firstPass":{"same":{"n":6695,"win":2960,"tie":95,"diff":-20390},"other":{"n":8765,"win":5713,"tie":104,"diff":83590}},"blockByPips":{"c7-9":{"n":919,"win":635,"tie":52},"a0-3":{"n":1080,"win":960,"tie":21},"d10-14":{"n":944,"win":560,"tie":61},"b4-6":{"n":1283,"win":969,"tie":65},"e15+":{"n":483,"win":287,"tie":25}},"blockLowIsBlocker":2938,"blockLowIsPartner":697},"exact":{"total":1184040,"longest":[0,8.445660619573664e-7,0.07023664741056046,0.6347082868821999,0.26810749636836595,0.026071754332623896,0.0008690584777541299,0.000005911962433701564],"missing":[0.42314026553156986,0.4698236546062633,0.10348890240194589,0.0035471774602209385,0,0,0,0],"dbls":[0.09820614168440256,0.32080672950238165,0.36090757069017937,0.1769154758285193,0.0393145501841154,0.0037245363332319855,0.00012415121110773286,8.445660619573664e-7],"avgPips":42}};</script>
+<script>
+/* محرك الدومينو الرباعي: القواعد، الاحتمالات، الاستنتاج، والمحاكاة */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DE = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+
+// ---------- الأحجار ----------
+const TILES = [], TID = [];
+for (let a = 0; a < 7; a++) TID.push(new Int8Array(7));
+for (let a = 0; a < 7; a++) for (let b = a; b < 7; b++) {
+  const id = TILES.length;
+  TILES.push({ id, a, b, pips: a + b, dbl: a === b });
+  TID[a][b] = TID[b][a] = id;
+}
+const TA = Int8Array.from(TILES, t => t.a), TB = Int8Array.from(TILES, t => t.b);
+const TP = Int8Array.from(TILES, t => t.pips), TD = Uint8Array.from(TILES, t => (t.dbl ? 1 : 0));
+const NUMMASK = new Int32Array(7);
+for (const t of TILES) { NUMMASK[t.a] |= 1 << t.id; NUMMASK[t.b] |= 1 << t.id; }
+const ALL = 0x0FFFFFFF, D66 = TID[6][6];
+
+function popcount(x) {
+  x = x - ((x >>> 1) & 0x55555555);
+  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+  return (((x + (x >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24;
+}
+function bitsOf(m) { const out = []; while (m) { const b = m & -m; out.push(31 - Math.clz32(b)); m ^= b; } return out; }
+const PT = [0, 1, 2, 3].map(k => {
+  const t = new Uint8Array(128);
+  for (let x = 0; x < 128; x++) { let s = 0; for (let j = 0; j < 7; j++) if ((x >> j) & 1) { const id = k * 7 + j; if (id < 28) s += TP[id]; } t[x] = s; }
+  return t;
+});
+function pipsOf(m) { return PT[0][m & 127] + PT[1][(m >>> 7) & 127] + PT[2][(m >>> 14) & 127] + PT[3][(m >>> 21) & 127]; }
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function deal(rng) {
+  const ids = []; for (let i = 0; i < 28; i++) ids.push(i);
+  for (let i = 27; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = ids[i]; ids[i] = ids[j]; ids[j] = t; }
+  const h = new Int32Array(4);
+  for (let i = 0; i < 28; i++) h[i & 3] |= 1 << ids[i];
+  return h;
+}
+
+// ---------- أوزان سياسة اللعب السريعة ----------
+const W = {
+  mob: 0, ctrl: 1.2, outK: 0.8, sqK: 1.6, lock: 30,
+  blockGood: 40, blockBad: 40, blockK: 0.85,
+  nextVoid: 10, partVoid: 6, prevVoid: 2,
+  dbl: 3, pip: 0.45, div: 0.6, pAff: 1.5, oAff: 1.0,
+  startBonus: 5, tau: 3, eps: 0.15, lambda: 0.3
+};
+
+// ---------- حالة الكيم ----------
+function createRound(o) {
+  o = o || {};
+  const rng = o.rng || Math.random;
+  const hands = o.hands ? Int32Array.from(o.hands) : deal(rng);
+  let starter = o.starter == null ? 0 : o.starter, mustOpen = -1, reason = o.reason || 'free';
+  if (o.first) { for (let p = 0; p < 4; p++) if (hands[p] & (1 << D66)) starter = p; mustOpen = D66; reason = 'd66'; }
+  return {
+    hands, init: Int32Array.from(hands), chain: [], L: -1, R: -1, ownL: -1, ownR: -1, nL: 0, nR: 0,
+    turn: starter, starter, mustOpen, reason, first: !!o.first, hist: [], over: false, result: null,
+    lastPlacer: -1, boardMask: 0, boardPips: 0, voidM: new Int32Array(4), aff: new Int8Array(28)
+  };
+}
+function cloneState(s) {
+  return Object.assign({}, s, {
+    hands: Int32Array.from(s.hands), init: Int32Array.from(s.init), chain: s.chain.map(c => Object.assign({}, c)),
+    hist: s.hist.slice(), voidM: Int32Array.from(s.voidM), aff: Int8Array.from(s.aff),
+    result: s.result ? Object.assign({}, s.result) : null
+  });
+}
+function counts(s) { return Int8Array.from(s.hands, popcount); }
+function legalMoves(s, p) {
+  if (p == null) p = s.turn;
+  const out = [];
+  if (s.over) return out;
+  const hand = s.hands[p];
+  if (s.L < 0) {
+    if (s.mustOpen >= 0) { if (hand & (1 << s.mustOpen)) out.push({ id: s.mustOpen, side: 'R' }); return out; }
+    for (const id of bitsOf(hand)) out.push({ id, side: 'R' });
+    return out;
+  }
+  for (const id of bitsOf(hand)) {
+    const a = TA[id], b = TB[id], fL = a === s.L || b === s.L, fR = a === s.R || b === s.R;
+    if (s.L === s.R) { if (fL) out.push({ id, side: 'R' }); }
+    else { if (fL) out.push({ id, side: 'L' }); if (fR) out.push({ id, side: 'R' }); }
+  }
+  return out;
+}
+function resolve(H, type, placer) {
+  const pp = [pipsOf(H[0]), pipsOf(H[1]), pipsOf(H[2]), pipsOf(H[3])];
+  if (type === 'domino') {
+    return { type, winner: placer, team: placer & 1, points: pp[(placer + 1) & 3] + pp[(placer + 3) & 3], pips: pp, next: placer, blocker: -1, low: [] };
+  }
+  const mn = Math.min(pp[0], pp[1], pp[2], pp[3]); const low = []; let t0 = false, t1 = false;
+  for (let p = 0; p < 4; p++) if (pp[p] === mn) { low.push(p); if (p & 1) t1 = true; else t0 = true; }
+  const team = t0 && t1 ? -1 : (t0 ? 0 : 1);
+  const points = team < 0 ? 0 : (team === 0 ? pp[1] + pp[3] : pp[0] + pp[2]);
+  return { type: 'block', winner: -1, team, points, pips: pp, next: placer, blocker: placer, low };
+}
+function finish(s, type) { s.over = true; s.result = resolve(s.hands, type, s.lastPlacer); }
+function play(s, id, side) {
+  if (s.over) throw new Error('round over');
+  const p = s.turn, bit = 1 << id, a = TA[id], b = TB[id];
+  if (!(s.hands[p] & bit)) throw new Error('tile not in hand');
+  const ev = {
+    k: s.hist.length, p, type: 'play', id, L0: s.L, R0: s.R, bm0: s.boardMask, bp0: s.boardPips,
+    v0: Int32Array.from(s.voidM), a0: Int8Array.from(s.aff), c0: counts(s),
+    forced: s.L < 0 && s.mustOpen >= 0, opening: s.L < 0, ownL0: s.ownL, ownR0: s.ownR
+  };
+  if (s.L < 0) {
+    if (s.mustOpen >= 0 && id !== s.mustOpen) throw new Error('must open with double six');
+    s.chain.push({ id, l: a, r: b, p }); s.L = a; s.R = b; s.ownL = s.ownR = p;
+    ev.side = 'O'; ev.sideCode = 1; ev.covered = -1; ev.exposed = -1;
+    if (!ev.forced) { s.aff[p * 7 + a]++; if (b !== a) s.aff[p * 7 + b]++; }
+  } else {
+    if (s.L === s.R) { ev.sideCode = 1; side = s.nL <= s.nR ? 'L' : 'R'; } else ev.sideCode = side === 'L' ? 0 : 1;
+    const cov = side === 'L' ? s.L : s.R;
+    if (a !== cov && b !== cov) throw new Error('tile does not fit');
+    const ex = a === cov ? b : a;
+    if (side === 'L') { s.chain.unshift({ id, l: ex, r: cov, p }); s.L = ex; s.nL++; if (ex !== cov) s.ownL = p; }
+    else { s.chain.push({ id, l: cov, r: ex, p }); s.R = ex; s.nR++; if (ex !== cov) s.ownR = p; }
+    if (ex !== cov) s.aff[p * 7 + ex]++;
+    ev.side = side; ev.covered = cov; ev.exposed = ex;
+  }
+  s.boardMask |= bit; s.boardPips += TP[id]; s.hands[p] &= ~bit; s.lastPlacer = p;
+  ev.L1 = s.L; ev.R1 = s.R; ev.left = popcount(s.hands[p]);
+  s.hist.push(ev);
+  if (!s.hands[p]) finish(s, 'domino');
+  else if (!((s.hands[0] | s.hands[1] | s.hands[2] | s.hands[3]) & (NUMMASK[s.L] | NUMMASK[s.R]))) finish(s, 'block');
+  else s.turn = (p + 1) & 3;
+  return ev;
+}
+function mustPass(s) { return !s.over && s.L >= 0 && !(s.hands[s.turn] & (NUMMASK[s.L] | NUMMASK[s.R])); }
+function pass(s) {
+  const p = s.turn, ev = { k: s.hist.length, p, type: 'pass', L: s.L, R: s.R, v0: Int32Array.from(s.voidM) };
+  s.voidM[p] |= (1 << s.L) | (1 << s.R);
+  s.hist.push(ev); s.turn = (p + 1) & 3;
+  return ev;
+}
+// صاحب "اليد": من يخلّص أول إذا ما صار ماكو بعد هذه اللحظة
+function tempoLeader(s) {
+  let best = -1, bt = 1e9;
+  for (let i = 0; i < 4; i++) { const p = (s.turn + i) & 3; const t = i + 4 * (popcount(s.hands[p]) - 1); if (t < bt) { bt = t; best = p; } }
+  return best;
+}
+
+// ---------- سياسة اللعب السريعة (تُستعمل في المحاكاة وفي نموذج قراءة اللعب) ----------
+const OUT = { n: 0, id: new Int8Array(16), side: new Int8Array(16), sc: new Float64Array(16) };
+function evalOpt(hand, bit, id, e1, e2, nxt, prt, prv, boardMask, boardPips, V, A, C, w) {
+  const rest = hand & ~bit;
+  if (rest === 0) return 1000;
+  const others = ALL & ~(boardMask | bit) & ~rest;
+  const M1 = NUMMASK[e1], M2 = NUMMASK[e2], ME = M1 | M2;
+  const mob = popcount(rest & ME);
+  let sc = 0;
+  if ((others & ME) === 0) {
+    if (mob > 0) sc += w.lock;
+    else {
+      const myP = pipsOf(rest), othP = 168 - boardPips - TP[id] - myP, othN = C[nxt] + C[prt] + C[prv];
+      const est = Math.min(C[nxt], C[prv]) * (othP / othN) * w.blockK;
+      sc += myP < est ? w.blockGood + (est - myP) : -(w.blockBad + (myP - est));
+    }
+  } else {
+    sc += w.mob * (mob > 3 ? 3 : mob);
+    const c1 = popcount(rest & M1) - w.outK * popcount(others & M1);
+    if (e2 === e1) sc += w.sqK * w.ctrl * c1;
+    else sc += w.ctrl * (c1 + popcount(rest & M2) - w.outK * popcount(others & M2));
+  }
+  const eb = (1 << e1) | (1 << e2), vn = V[nxt] & eb, vp = V[prt] & eb;
+  if (vn === eb) sc += w.nextVoid; else if (vn) sc += w.nextVoid * 0.25;
+  if (vp === eb) sc -= w.partVoid; else if (vp) sc -= w.partVoid * 0.25;
+  if ((V[prv] & eb) === eb) sc += w.prevVoid;
+  if (TD[id]) sc += w.dbl;
+  sc += w.pip * TP[id];
+  let div = 0; for (let x = 0; x < 7; x++) if (rest & NUMMASK[x]) div++;
+  sc += w.div * div;
+  let pa = A[prt * 7 + e1], oa = A[nxt * 7 + e1] + 0.5 * A[prv * 7 + e1];
+  if (e2 !== e1) { pa += A[prt * 7 + e2]; oa += A[nxt * 7 + e2] + 0.5 * A[prv * 7 + e2]; }
+  sc += w.pAff * (pa > 3 ? 3 : pa) - w.oAff * (oa > 3 ? 3 : oa);
+  return sc;
+}
+function scoreMoves(hand, p, L, R, boardMask, boardPips, V, A, C, w, O) {
+  let n = 0;
+  const nxt = (p + 1) & 3, prt = (p + 2) & 3, prv = (p + 3) & 3;
+  let m = L < 0 ? hand : hand & (NUMMASK[L] | NUMMASK[R]);
+  while (m) {
+    const bit = m & -m; m ^= bit; const id = 31 - Math.clz32(bit), a = TA[id], b = TB[id];
+    if (L < 0) { O.id[n] = id; O.side[n] = 1; O.sc[n++] = evalOpt(hand, bit, id, a, b, nxt, prt, prv, boardMask, boardPips, V, A, C, w); }
+    else if (L === R) { O.id[n] = id; O.side[n] = 1; O.sc[n++] = evalOpt(hand, bit, id, a === L ? b : a, L, nxt, prt, prv, boardMask, boardPips, V, A, C, w); }
+    else {
+      if (a === L || b === L) { O.id[n] = id; O.side[n] = 0; O.sc[n++] = evalOpt(hand, bit, id, a === L ? b : a, R, nxt, prt, prv, boardMask, boardPips, V, A, C, w); }
+      if (a === R || b === R) { O.id[n] = id; O.side[n] = 1; O.sc[n++] = evalOpt(hand, bit, id, L, a === R ? b : a, nxt, prt, prv, boardMask, boardPips, V, A, C, w); }
+    }
+  }
+  O.n = n;
+}
+function policyMove(s, p, rng, noise, w) {
+  w = w || W;
+  scoreMoves(s.hands[p], p, s.L, s.R, s.boardMask, s.boardPips, s.voidM, s.aff, counts(s), w, OUT);
+  if (s.L < 0 && s.mustOpen >= 0) return { id: s.mustOpen, side: 'R' };
+  let bi = -1, bs = -1e18;
+  for (let q = 0; q < OUT.n; q++) { const v = OUT.sc[q] + (noise ? noise * (rng() - 0.5) : 0); if (v > bs) { bs = v; bi = q; } }
+  return { id: OUT.id[bi], side: OUT.side[bi] === 0 ? 'L' : 'R' };
+}
+
+// ---------- محاكاة سريعة إلى نهاية الكيم ----------
+const PO = { H: new Int32Array(4), V: new Int32Array(4), A: new Int8Array(28), C: new Int8Array(4) };
+const RES = { type: 0, team: 0, points: 0, next: 0 };
+function playout(H0, L, R, turn, boardMask, boardPips, V0, A0, last, w, res) {
+  const H = PO.H, V = PO.V, A = PO.A, C = PO.C;
+  for (let p = 0; p < 4; p++) { H[p] = H0[p]; V[p] = V0[p]; C[p] = popcount(H0[p]); }
+  A.set(A0);
+  let p = turn;
+  for (;;) {
+    const hand = H[p];
+    if (!(hand & (NUMMASK[L] | NUMMASK[R]))) { V[p] |= (1 << L) | (1 << R); p = (p + 1) & 3; continue; }
+    scoreMoves(hand, p, L, R, boardMask, boardPips, V, A, C, w, OUT);
+    let bi = 0; for (let q = 1; q < OUT.n; q++) if (OUT.sc[q] > OUT.sc[bi]) bi = q;
+    const id = OUT.id[bi], a = TA[id], b = TB[id];
+    if (L === R || OUT.side[bi] === 1) { const ex = a === R ? b : a; if (ex !== R) { R = ex; A[p * 7 + ex]++; } }
+    else { const ex = a === L ? b : a; if (ex !== L) { L = ex; A[p * 7 + ex]++; } }
+    boardMask |= 1 << id; boardPips += TP[id]; H[p] = hand & ~(1 << id); C[p]--; last = p;
+    if (!H[p]) {
+      res.type = 0; res.team = p & 1; res.points = pipsOf(H[(p + 1) & 3]) + pipsOf(H[(p + 3) & 3]); res.next = p; return;
+    }
+    if (!((H[0] | H[1] | H[2] | H[3]) & (NUMMASK[L] | NUMMASK[R]))) { blockResult(H, last, res); return; }
+    p = (p + 1) & 3;
+  }
+}
+function blockResult(H, last, res) {
+  const p0 = pipsOf(H[0]), p1 = pipsOf(H[1]), p2 = pipsOf(H[2]), p3 = pipsOf(H[3]);
+  const m0 = p0 < p2 ? p0 : p2, m1 = p1 < p3 ? p1 : p3;
+  res.type = 1; res.next = last;
+  if (m0 === m1) { res.team = -1; res.points = 0; }
+  else if (m0 < m1) { res.team = 0; res.points = p1 + p3; }
+  else { res.team = 1; res.points = p0 + p2; }
+}
+
+// ---------- عدّ التوزيعات الممكنة (برمجة ديناميكية دقيقة) ----------
+function dpBackward(m, allowed, c1, c2, c3) {
+  const S1 = c1 + 1, S2 = c2 + 1, B = new Float64Array((m + 1) * S1 * S2);
+  B[(m * S1 + c1) * S2 + c2] = 1;
+  for (let i = m - 1; i >= 0; i--) {
+    const al = allowed[i];
+    for (let n1 = 0; n1 <= c1 && n1 <= i; n1++) for (let n2 = 0; n2 <= c2 && n1 + n2 <= i; n2++) {
+      const n3 = i - n1 - n2; if (n3 > c3) continue;
+      let v = 0;
+      if ((al & 1) && n1 < c1) v += B[((i + 1) * S1 + n1 + 1) * S2 + n2];
+      if ((al & 2) && n2 < c2) v += B[((i + 1) * S1 + n1) * S2 + n2 + 1];
+      if ((al & 4) && n3 < c3) v += B[((i + 1) * S1 + n1) * S2 + n2];
+      B[(i * S1 + n1) * S2 + n2] = v;
+    }
+  }
+  return B;
+}
+function dpMarginals(m, allowed, c1, c2, c3, B) {
+  const S1 = c1 + 1, S2 = c2 + 1, F = new Float64Array((m + 1) * S1 * S2), Z = B[0], marg = [];
+  F[0] = 1;
+  for (let i = 0; i < m; i++) {
+    const al = allowed[i], mg = [0, 0, 0];
+    for (let n1 = 0; n1 <= c1 && n1 <= i; n1++) for (let n2 = 0; n2 <= c2 && n1 + n2 <= i; n2++) {
+      const f = F[(i * S1 + n1) * S2 + n2]; if (!f) continue;
+      const n3 = i - n1 - n2; if (n3 > c3) continue;
+      if ((al & 1) && n1 < c1) { const k = ((i + 1) * S1 + n1 + 1) * S2 + n2; F[k] += f; mg[0] += f * B[k]; }
+      if ((al & 2) && n2 < c2) { const k = ((i + 1) * S1 + n1) * S2 + n2 + 1; F[k] += f; mg[1] += f * B[k]; }
+      if ((al & 4) && n3 < c3) { const k = ((i + 1) * S1 + n1) * S2 + n2; F[k] += f; mg[2] += f * B[k]; }
+    }
+    marg.push([mg[0] / Z, mg[1] / Z, mg[2] / Z]);
+  }
+  return marg;
+}
+
+// ---------- الاستنتاج: أين يمكن أن يكون كل حجر ----------
+function buildSteps(s, me) {
+  const steps = [], later = [0, 0, 0, 0];
+  for (let k = s.hist.length - 1; k >= 0; k--) {
+    const e = s.hist[k]; if (e.type !== 'play') continue;
+    later[e.p] |= 1 << e.id;
+    if (e.p === me || e.forced) continue;
+    steps.push({ p: e.p, j: ((e.p - me + 4) & 3) - 1, L: e.L0, R: e.R0, bm: e.bm0, bp: e.bp0, V: e.v0, A: e.a0, C: e.c0, id: e.id, sc: e.sideCode, later: later[e.p] });
+  }
+  return steps;
+}
+function infer(s, me, o) {
+  o = o || {};
+  const N = o.N || 2500, rng = o.rng || Math.random, w = o.w || W;
+  const oth = [(me + 1) & 3, (me + 2) & 3, (me + 3) & 3];
+  const unseenMask = ALL & ~s.boardMask & ~s.hands[me];
+  const unseen = bitsOf(unseenMask), m = unseen.length;
+  const c = oth.map(p => popcount(s.hands[p]));
+  const allowed = new Uint8Array(m);
+  for (let i = 0; i < m; i++) {
+    const id = unseen[i], nb = (1 << TA[id]) | (1 << TB[id]); let al = 0;
+    for (let j = 0; j < 3; j++) if (!(s.voidM[oth[j]] & nb)) al |= 1 << j;
+    allowed[i] = al;
+  }
+  const S1 = c[0] + 1, S2 = c[1] + 1;
+  const B = dpBackward(m, allowed, c[0], c[1], c[2]), Z = B[0];
+  let S, n;
+  const lim = o.enumLimit || 4000;
+  if (Z <= lim) {
+    n = Math.round(Z); S = new Int32Array(n * 3); let cnt = 0;
+    const hh = [0, 0, 0], nn = [0, 0, 0];
+    (function rec(i) {
+      if (i === m) { S[cnt * 3] = hh[0]; S[cnt * 3 + 1] = hh[1]; S[cnt * 3 + 2] = hh[2]; cnt++; return; }
+      const al = allowed[i], bit = 1 << unseen[i];
+      for (let j = 0; j < 3; j++) {
+        if (!(al & (1 << j)) || nn[j] >= c[j]) continue;
+        nn[j]++; hh[j] |= bit;
+        if (B[((i + 1) * S1 + nn[0]) * S2 + nn[1]] > 0) rec(i + 1);
+        nn[j]--; hh[j] &= ~bit;
+      }
+    })(0);
+    n = cnt;
+  } else {
+    n = N; S = new Int32Array(n * 3);
+    for (let q = 0; q < n; q++) {
+      let n1 = 0, n2 = 0, n3 = 0, h1 = 0, h2 = 0, h3 = 0;
+      for (let i = 0; i < m; i++) {
+        const al = allowed[i], bit = 1 << unseen[i];
+        const v1 = (al & 1) && n1 < c[0] ? B[((i + 1) * S1 + n1 + 1) * S2 + n2] : 0;
+        const v2 = (al & 2) && n2 < c[1] ? B[((i + 1) * S1 + n1) * S2 + n2 + 1] : 0;
+        const v3 = (al & 4) && n3 < c[2] ? B[((i + 1) * S1 + n1) * S2 + n2] : 0;
+        const r = rng() * (v1 + v2 + v3);
+        if (r < v1 || (v2 === 0 && v3 === 0)) { h1 |= bit; n1++; }
+        else if (r < v1 + v2 || v3 === 0) { h2 |= bit; n2++; }
+        else { h3 |= bit; n3++; }
+      }
+      S[q * 3] = h1; S[q * 3 + 1] = h2; S[q * 3 + 2] = h3;
+    }
+  }
+  // قراءة اللعب: وزن كل توزيعة باحتمال أن اللاعبين كانوا يلعبون نفس ما لعبوه فعلاً لو كانت هذه أحجارهم
+  const wt = new Float64Array(n); let ess = n, alpha = 0;
+  if (o.bayes !== false && n > 1) {
+    const steps = buildSteps(s, me), lw = new Float64Array(n), tau = w.tau, eps = w.eps;
+    if (steps.length) {
+      for (let q = 0; q < n; q++) {
+        let l = 0;
+        for (let k = 0; k < steps.length; k++) {
+          const st = steps[k];
+          scoreMoves(S[q * 3 + st.j] | st.later, st.p, st.L, st.R, st.bm, st.bp, st.V, st.A, st.C, w, OUT);
+          if (OUT.n <= 1) continue;
+          let mx = -1e18; for (let x = 0; x < OUT.n; x++) if (OUT.sc[x] > mx) mx = OUT.sc[x];
+          let sum = 0, mine = 0;
+          for (let x = 0; x < OUT.n; x++) { const v = Math.exp((OUT.sc[x] - mx) / tau); sum += v; if (OUT.id[x] === st.id && OUT.side[x] === st.sc) mine = v; }
+          l += Math.log((1 - eps) * mine / sum + eps / OUT.n);
+        }
+        lw[q] = l;
+      }
+      let mx = -1e18; for (let q = 0; q < n; q++) if (lw[q] > mx) mx = lw[q];
+      const need = Math.min(o.minEss || 40, n / 4);
+      for (const al of [1, 0.8, 0.6, 0.45, 0.3, 0.2, 0.1, 0]) {
+        let sum = 0, sq = 0;
+        for (let q = 0; q < n; q++) { const v = Math.exp(al * (lw[q] - mx)); wt[q] = v; sum += v; sq += v * v; }
+        ess = sum * sum / sq; alpha = al;
+        for (let q = 0; q < n; q++) wt[q] /= sum;
+        if (ess >= need) break;
+      }
+    } else wt.fill(1 / n);
+  } else wt.fill(1 / n);
+
+  const post = {
+    me, oth, unseen, unseenMask, S, w: wt, n, ess, alpha, Z, exact: Z <= lim, counts: c,
+    j(p) { return ((p - me + 4) & 3) - 1; },
+    pHasMask(p, mask) { const j = this.j(p); let x = 0; for (let q = 0; q < n; q++) if (S[q * 3 + j] & mask) x += wt[q]; return x; },
+    pTile(id, p) { return this.pHasMask(p, 1 << id); },
+    expCount(p, num) { const j = this.j(p), mk = NUMMASK[num]; let x = 0; for (let q = 0; q < n; q++) x += wt[q] * popcount(S[q * 3 + j] & mk); return x; },
+    expPips(p) { const j = this.j(p); let x = 0; for (let q = 0; q < n; q++) x += wt[q] * pipsOf(S[q * 3 + j]); return x; },
+    resample(K, r) {
+      const out = new Int32Array(K * 3); let u = (r || rng)() / K, acc = wt[0], q = 0;
+      for (let k = 0; k < K; k++) { const t = u + k / K; while (acc < t && q < n - 1) { q++; acc += wt[q]; } out[k * 3] = S[q * 3]; out[k * 3 + 1] = S[q * 3 + 1]; out[k * 3 + 2] = S[q * 3 + 2]; }
+      return out;
+    }
+  };
+  // مرجع "العدّ وحده": احتمالات دقيقة بدون قراءة أسلوب اللعب
+  if (o.base) {
+    const marg = dpMarginals(m, allowed, c[0], c[1], c[2], B), tile = {};
+    for (let i = 0; i < m; i++) tile[unseen[i]] = marg[i];
+    const hasNum = [[], [], []];
+    for (let j = 0; j < 3; j++) for (let num = 0; num < 7; num++) {
+      const al2 = Uint8Array.from(allowed);
+      for (let i = 0; i < m; i++) if (NUMMASK[num] & (1 << unseen[i])) al2[i] &= ~(1 << j);
+      hasNum[j][num] = 1 - dpBackward(m, al2, c[0], c[1], c[2])[0] / Z;
+    }
+    post.base = { tile, hasNum, pVoid(p, mask) { const j = post.j(p), al2 = Uint8Array.from(allowed); for (let i = 0; i < m; i++) if (mask & (1 << unseen[i])) al2[i] &= ~(1 << j); return dpBackward(m, al2, c[0], c[1], c[2])[0] / Z; } };
+  }
+  return post;
+}
+
+// ---------- تحليل اللعبات الممكنة ----------
+function analyze(s, me, o) {
+  o = o || {};
+  const rng = o.rng || Math.random, w = o.w || W, K = o.K || 250;
+  const post = o.post || infer(s, me, o);
+  const legal = legalMoves(s, me), out = { me, post, moves: [], best: -1 };
+  if (!legal.length) return out;
+  const nxt = (me + 1) & 3, prt = (me + 2) & 3, prv = (me + 3) & 3, myTeam = me & 1;
+  const C = counts(s);
+  scoreMoves(s.hands[me], me, s.L, s.R, s.boardMask, s.boardPips, s.voidM, s.aff, C, w, OUT);
+  const pol = {}; for (let q = 0; q < OUT.n; q++) pol[OUT.id[q] * 2 + OUT.side[q]] = OUT.sc[q];
+  const RS = legal.length > 1 || o.always ? post.resample(K, rng) : null;
+  const H = new Int32Array(4), A = new Int8Array(28), S = post.S, wt = post.w, n = post.n;
+  for (const mv of legal) {
+    const id = mv.id, bit = 1 << id, a = TA[id], b = TB[id];
+    let L = s.L, R = s.R, sc, cov = -1, ex = -1;
+    A.set(s.aff);
+    if (L < 0) { L = a; R = b; sc = 1; if (!(s.mustOpen >= 0)) { A[me * 7 + a]++; if (b !== a) A[me * 7 + b]++; } }
+    else if (L === R || mv.side === 'R') { sc = 1; cov = R; ex = a === R ? b : a; R = ex; if (ex !== cov) A[me * 7 + ex]++; }
+    else { sc = 0; cov = L; ex = a === L ? b : a; L = ex; if (ex !== cov) A[me * 7 + ex]++; }
+    const rest = s.hands[me] & ~bit, bm = s.boardMask | bit, bp = s.boardPips + TP[id];
+    const ends = NUMMASK[L] | NUMMASK[R], othersM = ALL & ~bm & ~rest;
+    const r = {
+      id, side: mv.side, sideCode: sc, L, R, covered: cov, exposed: ex, policy: pol[id * 2 + sc],
+      mobAfter: popcount(rest & ends), restCount: popcount(rest), restPips: pipsOf(rest),
+      pNextPass: 1 - post.pHasMask(nxt, ends), pPartnerCan: post.pHasMask(prt, ends), pPrevPass: 1 - post.pHasMask(prv, ends),
+      mineL: popcount(rest & NUMMASK[L]), outL: popcount(othersM & NUMMASK[L]),
+      mineR: popcount(rest & NUMMASK[R]), outR: popcount(othersM & NUMMASK[R]),
+      kind: 'normal', winP: 0, tieP: 0, loseP: 0, ev: 0, pts: 0
+    };
+    if (rest === 0) {
+      r.kind = 'win'; r.winP = 1;
+      let e = 0; for (let q = 0; q < n; q++) e += wt[q] * (pipsOf(S[q * 3]) + pipsOf(S[q * 3 + 2]));
+      r.pts = e; r.ev = e + w.startBonus;
+    } else if (!(othersM & ends) && !(rest & ends)) {
+      r.kind = 'block';
+      let win = 0, tie = 0, e = 0; const myP = pipsOf(rest);
+      for (let q = 0; q < n; q++) {
+        const pn = pipsOf(S[q * 3]), pp = pipsOf(S[q * 3 + 1]), pv = pipsOf(S[q * 3 + 2]);
+        const us = myP < pp ? myP : pp, th = pn < pv ? pn : pv;
+        if (us < th) { win += wt[q]; e += wt[q] * (pn + pv); } else if (us === th) tie += wt[q]; else e -= wt[q] * (myP + pp);
+      }
+      r.winP = win; r.tieP = tie; r.loseP = 1 - win - tie; r.pts = e; r.ev = e + w.startBonus; r.myPips = myP;
+    } else if (RS) {
+      let win = 0, tie = 0, e = 0;
+      for (let k = 0; k < K; k++) {
+        H[me] = rest; H[nxt] = RS[k * 3]; H[prt] = RS[k * 3 + 1]; H[prv] = RS[k * 3 + 2];
+        playout(H, L, R, nxt, bm, bp, s.voidM, A, me, w, RES);
+        if (RES.team < 0) tie++; else if (RES.team === myTeam) { win++; e += RES.points; } else e -= RES.points;
+        e += (RES.next & 1) === myTeam ? w.startBonus : -w.startBonus;
+      }
+      r.winP = win / K; r.tieP = tie / K; r.loseP = 1 - r.winP - r.tieP; r.ev = e / K; r.pts = r.ev;
+    }
+    out.moves.push(r);
+  }
+  // الترتيب: القيمة المتوقعة من المحاكاة + ترجيح خفيف من السياسة لفك التعادل
+  let pmax = -1e18; for (const r of out.moves) if (r.policy > pmax) pmax = r.policy;
+  for (const r of out.moves) r.score = r.ev + w.lambda * Math.max(-12, r.policy >= 999 ? 0 : r.policy - pmax);
+  out.moves.sort((x, y) => y.score - x.score);
+  out.best = 0;
+  return out;
+}
+function chooseMove(s, p, o) {
+  const an = analyze(s, p, o);
+  if (!an.moves.length) return null;
+  const m = an.moves[0];
+  return { id: m.id, side: m.side, an };
+}
+
+// يلعب كيماً كاملاً بدالة اختيار لكل لاعب
+function runRound(s, choosers, onEvent) {
+  let guard = 0;
+  while (!s.over && guard++ < 400) {
+    if (mustPass(s)) { const e = pass(s); if (onEvent) onEvent(e, s); continue; }
+    const mv = choosers[s.turn](s, s.turn);
+    const e = play(s, mv.id, mv.side); if (onEvent) onEvent(e, s);
+  }
+  return s;
+}
+
+return {
+  TILES, TID, TA, TB, TP, TD, NUMMASK, ALL, D66, W,
+  popcount, bitsOf, pipsOf, mulberry32, deal,
+  createRound, cloneState, counts, legalMoves, play, pass, mustPass, resolve, tempoLeader,
+  scoreMoves, OUT, policyMove, playout, infer, analyze, chooseMove, runRound, dpBackward
+};
+});
+
+</script>
+<script>
+/* واجهة المحاكي والمدرّب */
+(function () {
+'use strict';
+const E = window.DE, ST = window.STATS || {};
+const { TA, TB, TP, TD, TID, NUMMASK, D66, ALL, popcount, bitsOf, pipsOf } = E;
+const NUM = ['بياض', 'يك', 'دو', 'سي', 'جهار', 'بنج', 'شش'];
+const AL = ['البياض', 'اليك', 'الدو', 'السي', 'الجهار', 'البنج', 'الشش'];
+const DBL = ['هب بياض', 'هب يك', 'دوبارة', 'دو سي', 'دور جهار', 'دوبيش', 'دوشيش'];
+const PN = ['أنت', 'يمينك', 'صاحبك', 'يسارك'];
+const PCLS = ['me', 'opr', 'prt', 'opl'];
+const BOT = { N: 1500, K: 200 }, COACH = { N: 6000, K: 1200, base: true }, FEED = { N: 2500, base: true };
+const $ = (q, r) => (r || document).querySelector(q), $$ = (q, r) => Array.from((r || document).querySelectorAll(q));
+const pct = x => Math.round(Math.max(0, Math.min(1, x)) * 100) + '%';
+const cntW = n => (n === 1 ? 'حجر واحد' : n === 2 ? 'حجرين' : n + (n <= 10 ? ' أحجار' : ' حجر'));
+const tname = id => (TD[id] ? DBL[TA[id]] : NUM[TB[id]] + ' ' + NUM[TA[id]]);
+const thtml = (a, b, cls) => `<span class="tile ${cls || 'h'}"><b class="hf n${a}"></b><b class="hf n${b}"></b></span>`;
+const tin = id => `<span class="tn">${thtml(TB[id], TA[id], 'h mini')}<span>${tname(id)}</span></span>`;
+const endsTxt = (L, R) => (L === R ? AL[L] + ' من الجهتين' : AL[L] + ' و' + AL[R]);
+const C = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+const sgn = x => `<bdi dir="ltr">${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(1)}</bdi>`;
+const numOf = q => ['رقمك', 'رقم يمينك', 'رقم صاحبك', 'رقم يسارك'][q];
+
+// ---------- الحالة ----------
+const app = {
+  settings: { autoAdvice: false, openHands: false, stepMode: false, autoplay: false, speed: 1100 },
+  match: null, s: null, feed: [], post: null, an: null, revealed: false, sel: null, pending: null, timer: null, gen: 0,
+  sure: new Set(), grades: [], kind: 'match', snap: null, thinking: false, panel: 'advice', pick: null, uid: 0, drag: null
+};
+try { Object.assign(app.settings, JSON.parse(localStorage.getItem('domino.settings') || '{}')); } catch (e) { /* يعمل بدون تخزين */ }
+function saveSettings() { try { localStorage.setItem('domino.settings', JSON.stringify(app.settings)); } catch (e) { /* تجاهل */ } }
+const newSeed = () => (Math.floor(Math.random() * 2147483646) + 1) >>> 0;
+
+// ---------- شرح كل نزلة ----------
+function sureList(post) {
+  const out = [];
+  if (!post || !post.base) return out;
+  for (const id of post.unseen) for (let j = 0; j < 3; j++) if (post.base.tile[id][j] > 0.9995) out.push([id, post.oth[j]]);
+  return out;
+}
+function explainEvent(ev, s, post) {
+  const p = ev.p, c = { p, k: ev.k, sure: [], read: [], nums: [], alert: [], kind: ev.type };
+  const him = p === 2 ? 'صاحبك' : PN[p];
+  if (ev.type === 'pass') {
+    c.title = `${PN[p]}: <span class="mako">ماكو</span>`;
+    if (p === 0) c.sure.push(`ما عندك حجر يركب على ${endsTxt(ev.L, ev.R)}، فراح دورك.`);
+    else {
+      c.sure.push(`${him} ما عنده ${ev.L === ev.R ? AL[ev.L] : AL[ev.L] + ' ولا ' + AL[ev.R]}. «ماكو» هي المعلومة الوحيدة المؤكدة 100%، فاحفظها لباقي الكيم.`);
+      if (post) for (const n of ev.L === ev.R ? [ev.L] : [ev.L, ev.R]) {
+        const left = post.unseen.filter(id => NUMMASK[n] & (1 << id));
+        if (!left.length) { c.sure.push(`كل أحجار ${AL[n]} نزلت أو بإيدك.`); continue; }
+        const who = [1, 2, 3].filter(q => post.base.hasNum[q - 1][n] > 0.0005).map(q => PN[q]);
+        c.sure.push(`الباقي من ${AL[n]} خارج إيدك ${cntW(left.length)}: ${left.map(tin).join(' ')} ${who.length === 1 ? '، وكلها أكيد عند ' + who[0] + '.' : who.length ? '، محصورة بين ' + who.join(' و') + '.' : ''}`);
+      }
+      c.read.push(p === 2 ? 'صاحبك خسر نزلة. لا ترجع تخلّي الطاولة على هذين الرقمين إذا تكدر.' : `${him} خسر نزلة. كل ما ترجع الطاولة على هذين الرقمين وهو بالدور، يقول ماكو مرة ثانية.`);
+    }
+  } else {
+    const id = ev.id, dbl = !!TD[id];
+    c.title = `${p === 0 ? 'نزّلت' : PN[p] + ' نزّل'} ${tin(id)}`;
+    if (ev.opening) {
+      if (ev.forced) c.sure.push('الدوشيش إجباري بأول كيم. لا تستنتج منه أي شي عن قوة صاحبه بالشش.');
+      else if (p !== 0) { c.read.push(dbl ? `فتح حر بجفتة. اللاعب يفتح عادةً من أقوى رقم بإيده، فالمرجّح عنده ${AL[TA[id]]} غير هذه.` : `فتح حر بحجر مو جفتة: غالباً قوي بواحد من الرقمين (${NUM[TB[id]]} أو ${NUM[TA[id]]}) أو بالاثنين.`); if (p === 2) c.read.push('هذا رقم صاحبك بهذا الكيم: لا تغطيه إلا مجبور.'); }
+    } else {
+      const cov = ev.covered, ex = ev.exposed;
+      if (dbl) c.sure.push(`جفتة على طرف ${AL[cov]}. الطرفين ما تغيروا: ${endsTxt(ev.L1, ev.R1)}.`);
+      else c.sure.push(`${p === 0 ? 'غطّيت' : 'غطّى'} ${AL[cov]} ${p === 0 ? 'وكشفت' : 'وكشف'} ${AL[ex]}. الطرفين هسه: ${endsTxt(ev.L1, ev.R1)}.`);
+      if (p !== 0) {
+        if (dbl) c.read.push('الجفتة ما تفتح رقم جديد وصعبة التصريف، فنزولها تخلّص من حمل أكثر مما هو خطة.');
+        else if (ev.L1 === ev.R1) c.read.push(`ربّع الطاولة: الطرفين صاروا ${AL[ex]}. لعب هجومي، إما عنده ${AL[ex]} ثانية أو يريد اللي بعده يقول ماكو.`);
+        if (!dbl && ev.L0 !== ev.R0) {
+          const other = ev.side === 'L' ? ev.R0 : ev.L0, oc = ev.side === 'L' ? ev.ownL0 : ev.ownR0, oo = ev.side === 'L' ? ev.ownR0 : ev.ownL0;
+          const mate = q => q === ((p + 2) & 3), foe = q => q >= 0 && (q & 1) !== (p & 1);
+          if (mate(oc) && foe(oo)) c.read.push(`غطّى ${numOf(oc)} (${NUM[cov]}) وترك ${numOf(oo)} (${NUM[other]}) مفتوح. اللاعب عادةً يحمي رقم صاحبه، فالأرجح ما عنده ${AL[other]} أو كان مجبور.`);
+          else if (foe(oc) && mate(oo)) c.read.push(`قتل ${numOf(oc)} (${NUM[cov]}) وخلّى ${numOf(oo)} (${NUM[other]}) مفتوح: ${p === 2 ? 'يسندك' : 'يسند صاحبه'}.`);
+          else if (oo === p) c.read.push(`ترك رقمه هو (${NUM[other]}) مفتوح حتى يرجع عليه.`);
+          else c.read.push(`لعب على ${AL[cov]} وترك ${AL[other]}. اللي يختار طرف ويترك الثاني، احتمال ما عنده من الثاني يرتفع.`);
+        }
+        if (p === 2 && !dbl && post && ex !== cov) { const v = post.pHasMask(2, NUMMASK[ex]); if (v >= 0.7) c.read.push(`صاحبك كشف ${AL[ex]} وغالباً عنده منه غيره (${pct(v)}). لا تغطيه إلا مجبور، وإذا انغطى حاول ترجّعه.`); }
+      }
+    }
+    if (p !== 0 && post && !ev.forced) {
+      const j = post.j(p), cand = [];
+      for (let n = 0; n < 7; n++) {
+        if (s.voidM[p] & (1 << n)) continue;
+        const pb = post.base.hasNum[j][n], pp = post.pHasMask(p, NUMMASK[n]);
+        if (pb > 0.001 && Math.abs(pp - pb) >= 0.08) cand.push([Math.abs(pp - pb), n, pp, pb]);
+      }
+      cand.sort((a, b) => b[0] - a[0]);
+      for (const [, n, pp, pb] of cand.slice(0, 2)) c.nums.push(`${AL[n]}: احتمال عنده منه <b>${pct(pp)}</b> بعد قراءة لعبه (العدّ وحده يقول ${pct(pb)}).`);
+      if (!ev.opening) for (const u of ev.L0 === ev.R0 ? [ev.L0] : [ev.L0, ev.R0]) {
+        const d = TID[u][u];
+        if (id !== d && post.unseen.includes(d) && post.base.tile[d][j] > 0.02) {
+          const pp = post.pTile(d, p), pb = post.base.tile[d][j];
+          if (pb - pp >= 0.07) c.nums.push(`${tin(d)}: كانت تركب وما نزّلها، فاحتمال أنها عنده نزل إلى <b>${pct(pp)}</b> (العدّ وحده ${pct(pb)}).`);
+        }
+      }
+    }
+    if (p !== 0 && post && ev.left <= 2 && ev.left > 0) {
+      const top = post.unseen.map(t => [post.pTile(t, p), t]).sort((a, b) => b[0] - a[0]).filter(x => x[0] > 0.06).slice(0, ev.left === 1 ? 3 : 4);
+      c.alert.push(`بقى ${p === 2 ? 'لصاحبك' : 'له'} ${cntW(ev.left)}. الأرجح: ${top.map(x => tin(x[1]) + ' ' + pct(x[0])).join('، ')}.`);
+      c.alert.push(p === 2 ? 'شغلتك هسه: تخلّي على الطاولة رقم من أرقامه، حتى لو ضحّيت بلعبتك.' : 'لا تخلّي الطرفين على أرقامه. الأفضل رقم قال عليه ماكو.');
+    }
+  }
+  if (post) {
+    const now = sureList(post), fresh = now.filter(x => !app.sure.has(x[0] + ':' + x[1]));
+    app.sure = new Set(now.map(x => x[0] + ':' + x[1]));
+    if (fresh.length && fresh.length <= 6) c.sure.push('صار مؤكد بالعدّ: ' + fresh.map(x => `${tin(x[0])} عند ${PN[x[1]]}`).join('، ') + '.');
+  }
+  return c;
+}
+function cardHTML(c) {
+  let h = `<article class="card ${PCLS[c.p] || ''} ${c.kind || ''}"><header><span class="chip ${PCLS[c.p] || ''}">${c.who || PN[c.p] || ''}</span><b>${c.title}</b></header>`;
+  if (c.grade) h += `<div class="grade g${c.grade.g}"><b>${c.grade.label}</b><span>${c.grade.text}</span></div>`;
+  const sec = (k, name) => { if (c[k] && c[k].length) h += `<div class="sec ${k}"><em>${name}</em><ul>${c[k].map(x => `<li>${x}</li>`).join('')}</ul></div>`; };
+  sec('sure', 'مؤكد'); sec('read', 'ترجيح'); sec('nums', 'بالأرقام'); sec('alert', 'انتبه');
+  if (c.html) h += c.html;
+  return h + '</article>';
+}
+
+// ---------- أسباب كل لعبة ممكنة ----------
+function moveLabel(r, s) {
+  if (s.L < 0) return `${tname(r.id)} (فتح)`;
+  if (TD[r.id] || s.L === s.R) return `${tname(r.id)} على ${AL[r.covered]}`;
+  return `${tname(r.id)} على طرف ${AL[r.covered]}`;
+}
+function whyMove(r, s) {
+  const pros = [], cons = [], me = 0, nxt = 1, prt = 2, id = r.id, dbl = !!TD[id];
+  if (r.kind === 'win') { pros.push(`تخلّص أحجارك وتفوز بالكيم. المتوقع تأخذ ${r.pts.toFixed(0)} نقطة، وأنت تبدأ الكيم الجاي.`); return { pros, cons }; }
+  if (r.kind === 'block') {
+    (r.winP >= 0.5 ? pros : cons).push(`هذه اللعبة تقفل الكيم وبإيدك ${r.myPips} نقطة. القفلة تنجح ${pct(r.winP)}، تتعادل ${pct(r.tieP)}، تخسر ${pct(r.loseP)}.`);
+    pros.push('بكل الأحوال أنت اللي يبدأ الكيم الجاي، لأنك القافل.');
+    return { pros, cons };
+  }
+  if (r.pNextPass > 0.995) pros.push('يمينك يقول ماكو أكيد.');
+  else if (r.pNextPass >= 0.4) pros.push(`يمينك يقول ماكو باحتمال ${pct(r.pNextPass)}.`);
+  if (r.pPartnerCan < 0.005) cons.push('صاحبك أكيد ما عنده على الطرفين.');
+  else if (r.pPartnerCan < 0.55) cons.push(`صاحبك عنده رد باحتمال ${pct(r.pPartnerCan)} فقط.`);
+  else if (r.pPartnerCan > 0.93) pros.push(`صاحبك عنده رد شبه أكيد (${pct(r.pPartnerCan)}).`);
+  if (r.mobAfter === 0) cons.push('ما يبقى بإيدك حجر يركب على الطرفين. إذا ما تغيّروا، تقول ماكو.');
+  else if (r.mobAfter >= 2) pros.push(`يبقى بإيدك ${cntW(r.mobAfter)} تركب على الطرفين.`);
+  if (dbl) pros.push(`تتخلص من الجفتة (${tname(id)}) قبل ما تموت بإيدك.`);
+  else if (TP[id] >= 9) pros.push(`تنزّل حجر ثقيل (${TP[id]} نقطة) تحسباً للقفلة.`);
+  const ex = r.exposed, cov = r.covered;
+  if (s.L >= 0 && ex >= 0 && ex !== cov) {
+    const mine = r.sideCode === 0 && s.L !== s.R ? r.mineL : r.mineR, out = r.sideCode === 0 && s.L !== s.R ? r.outL : r.outR;
+    if (out === 0 && mine >= 1) pros.push(`${AL[ex]} صار ملكك: كل الباقي منه بإيدك (${mine}). هذا الطرف ما يلعب عليه غيرك.`);
+    else if (out === 0) cons.push(`تكشف ${AL[ex]} وما بقى منه شي عند أحد: هذا الطرف يموت.`);
+    else if (mine >= 2 && out <= 2) pros.push(`تتحكم ب${AL[ex]}: عندك ${mine} والباقي عند غيرك ${out} فقط.`);
+    else if (mine === 0 && out >= 3) cons.push(`تكشف ${AL[ex]} وما عندك منه، وباقي منه ${out} عند غيرك.`);
+    if (s.aff[prt * 7 + ex] > 0) pros.push(`ترجع لصاحبك رقمه (${NUM[ex]}).`);
+    if (s.aff[nxt * 7 + ex] > 0 && !(s.voidM[nxt] & (1 << ex))) cons.push(`تفتح ليمينك رقمه (${NUM[ex]}).`);
+    if (s.voidM[prt] & (1 << ex)) cons.push(`صاحبك قال ماكو على ${AL[ex]} قبل.`);
+    if ((s.voidM[nxt] & (1 << ex)) && r.pNextPass < 0.995) pros.push(`يمينك قال ماكو على ${AL[ex]} قبل.`);
+    if (cov !== r.L && cov !== r.R) {
+      if (s.aff[prt * 7 + cov] > 0 && !(s.voidM[prt] & (1 << cov)) && s.aff[me * 7 + cov] === 0) cons.push(`تغطي رقم صاحبك (${NUM[cov]}).`);
+      else if (s.aff[1 * 7 + cov] + s.aff[3 * 7 + cov] > 0 && s.aff[prt * 7 + cov] === 0) pros.push(`تقتل رقم الخصم (${NUM[cov]}).`);
+    }
+  }
+  if (s.L < 0 && !dbl) { const a = TA[id], b = TB[id]; if (r.mineL + r.mineR >= 3) pros.push(`تفتح رقمين عندك منهم: ${NUM[a]} (${a === r.L ? r.mineL : r.mineR}) و${NUM[b]} (${b === r.L ? r.mineL : r.mineR}).`); }
+  if (s.L < 0 && dbl) { if (r.mineL >= 2) pros.push(`تفتح أقوى رقم عندك: يبقى بإيدك ${cntW(r.mineL)} من ${AL[TA[id]]}، وباقي منه عند غيرك ${r.outL}.`); else if (r.mineL === 0) cons.push(`تفتح ب${AL[TA[id]]} وما يبقى عندك منه شي.`); }
+  return { pros, cons };
+}
+function gradeOf(an, r) {
+  const best = an.moves[0], d = best.score - r.score;
+  if (r === best) return { g: 1, d: 0, label: 'نفس اختيار المدرّب', text: '' };
+  const lab = moveLabel(best, app.s), w = whyMove(best, app.s).pros.slice(0, 2).join(' ');
+  if (d <= 1) return { g: 1, d, label: 'لعبة ممتازة', text: `عملياً تساوي اختيار المدرّب (${lab}). الفرق ${d.toFixed(1)} نقطة فقط.` };
+  if (d <= 3) return { g: 2, d, label: 'لعبة جيدة', text: `المدرّب يفضّل ${lab} بفرق بسيط (${d.toFixed(1)} نقطة). ${w}` };
+  if (d <= 7) return { g: 3, d, label: 'مقبولة، بس أكو أحسن', text: `الأفضل كان ${lab}، بفرق ${d.toFixed(1)} نقطة. ${w}` };
+  return { g: 4, d, label: 'لعبة مكلفة', text: `الأفضل كان ${lab}، بفرق ${d.toFixed(1)} نقطة بالمعدل. ${w}` };
+}
+
+// ---------- سير اللعب ----------
+function startMatch() { app.match = { score: [0, 0], target: 151, round: 0, next: null, nextReason: null }; app.kind = 'match'; app.rounds = []; startRound({}); }
+function resetRoundState() { clearTimeout(app.timer); app.gen++; app.feed = []; app.grades = []; app.sure = new Set(); app.an = null; app.revealed = false; app.sel = null; app.pending = null; app.thinking = false; app.pick = null; app.openCards = new Set(); app.pinned = null; app.endOpen = true; app.tnum = null; if ($('#chooser')) { hideChooser(); showCallout(null); } }
+function startCard(s) {
+  const me = s.starter === 0;
+  const why = { d66: me ? 'لأنك حامل الدوشيش (أول كيم)' : 'لأنه حامل الدوشيش (أول كيم)', won: me ? 'لأنك فزت بالكيم السابق' : 'لأنه فاز بالكيم السابق', blocked: me ? 'لأنك أنت اللي قفلت الكيم السابق' : 'لأنه هو اللي قفل الكيم السابق', free: 'فتح حر', manual: 'حسب التوزيع اليدوي', drill: 'حسب التمرين' }[s.reason] || '';
+  const who = s.starter === 0 ? 'أنت تبدأ' : s.starter === 2 ? 'صاحبك يبدأ' : PN[s.starter] + ' يبدأ';
+  const side = (s.starter & 1) === 0 ? 'البداية لفريقك: إذا ما صار ماكو، فريقك هو اللي يخلّص أول. احمِ هذه الأفضلية.' : 'البداية للخصم: إذا ما صار ماكو يخلّصون قبلكم. شغلتكم تخلّون واحد منهم يقول ماكو.';
+  return { p: s.starter, who: 'بداية الكيم', kind: 'start', title: `${who} ${why}`, sure: [side], read: [], nums: [], alert: [] };
+}
+function startRound(o) {
+  resetRoundState();
+  const m = app.match; m.round++;
+  const seed = o.seed || newSeed(), rng = E.mulberry32(seed);
+  let s;
+  if (o.state) s = o.state;
+  else if (o.hands) s = E.createRound({ hands: o.hands, first: !!o.first, starter: o.starter, reason: o.reason || 'manual' });
+  else if (m.round === 1 || m.next == null) s = E.createRound({ rng, first: true });
+  else s = E.createRound({ rng, starter: m.next, reason: m.nextReason });
+  app.s = s; app.seed = seed; app.rng = E.mulberry32((seed ^ 0x5bd1e995) >>> 0);
+  if (o.feed) app.feed = o.feed.slice(); else app.feed.unshift(startCard(s));
+  app.post = s.over ? null : E.infer(s, 0, Object.assign({ rng: app.rng }, FEED));
+  app.sure = new Set(sureList(app.post).map(x => x[0] + ':' + x[1]));
+  app.snap = { s: E.cloneState(s), feed: app.feed.slice(), score: m.score.slice(), round: m.round, seed, next: m.next, nextReason: m.nextReason };
+  renderAll(); f_uids(); showCallout(app.feed[0]); step();
+}
+function replaySame() {
+  if (!app.snap) return;
+  const sn = app.snap; resetRoundState();
+  app.match.score = sn.score.slice(); app.match.round = sn.round; app.match.next = sn.next; app.match.nextReason = sn.nextReason;
+  app.s = E.cloneState(sn.s); app.feed = sn.feed.slice(); app.seed = sn.seed; app.rng = E.mulberry32((sn.seed ^ 0x5bd1e995) >>> 0);
+  app.post = E.infer(app.s, 0, Object.assign({ rng: app.rng }, FEED));
+  app.sure = new Set(sureList(app.post).map(x => x[0] + ':' + x[1]));
+  renderAll(); step();
+}
+function queue(fn) {
+  const g = app.gen, run = () => { if (g === app.gen) fn(); };
+  if (app.settings.stepMode) { app.pending = run; renderActions(); if (app.callout && !app.callout.pinned && !app.callout.peek) { const b = $('#callout [data-act="c-dismiss"]'); if (b) b.textContent = 'التالي ◂'; } }
+  else app.timer = setTimeout(run, app.settings.speed);
+}
+function step() {
+  clearTimeout(app.timer); app.pending = null;
+  const s = app.s;
+  if (s.over) { onRoundOver(); return; }
+  if (E.mustPass(s)) { queue(() => afterEvent(E.pass(s))); renderInfo(); renderActions(); return; }
+  if (s.turn === 0) { prepareMyTurn(); return; }
+  queue(botMove); renderInfo(); renderActions();
+}
+function botMove() {
+  const s = app.s, p = s.turn, l = E.legalMoves(s, p);
+  const mv = l.length === 1 ? l[0] : E.chooseMove(s, p, Object.assign({ rng: app.rng }, BOT));
+  afterEvent(E.play(s, mv.id, mv.side));
+}
+function afterEvent(ev, grade) {
+  const s = app.s; hideChooser();
+  app.post = s.over ? null : E.infer(s, 0, Object.assign({ rng: app.rng }, FEED));
+  const c = explainEvent(ev, s, app.post);
+  if (grade) c.grade = grade;
+  c.tid = ev.type === 'play' ? ev.id : -1;
+  app.feed.unshift(c); app.an = null; app.revealed = false; app.sel = null;
+  renderAll(); if (!(app.callout && app.callout.pinned)) showCallout(c); step();
+}
+function prepareMyTurn() {
+  const g = app.gen; app.thinking = true; app.an = null; app.revealed = app.settings.autoAdvice; app.sel = null;
+  renderAll();
+  setTimeout(() => {
+    if (g !== app.gen) return;
+    const s = app.s;
+    app.an = E.analyze(s, 0, Object.assign({ rng: app.rng, always: true }, COACH));
+    app.post = app.an.post; app.thinking = false;
+    for (const r of app.an.moves) r.why = whyMove(r, s);
+    renderAll();
+    if (app.settings.autoplay) app.timer = setTimeout(() => { if (g === app.gen) { const b = app.an.moves[0]; myPlay(b, true); } }, app.settings.stepMode ? 0 : app.settings.speed);
+  }, 30);
+}
+function myPlay(r, byCoach) {
+  const s = app.s, an = app.an;
+  const grade = byCoach ? { g: 1, d: 0, label: 'المدرّب لعب عنك', text: (r.why.pros[0] || '') } : gradeOf(an, r);
+  if (!byCoach && an.moves.length > 1) app.grades.push({ k: s.hist.length, id: r.id, label: moveLabel(r, s), best: moveLabel(an.moves[0], s), g: grade.g, d: grade.d });
+  if (an.moves.length === 1 && !byCoach) { grade.label = 'لعبة وحيدة'; grade.text = 'ما كان عندك غيرها.'; }
+  afterEvent(E.play(s, r.id, r.side), grade);
+}
+function onRoundOver() {
+  const s = app.s, r = s.result, m = app.match;
+  if (!s.scored) { if (r.team >= 0) m.score[r.team] += r.points; m.next = r.next; m.nextReason = r.type === 'domino' ? 'won' : 'blocked'; s.scored = true; app.feed.unshift(resultCard(s)); app.rounds = app.rounds || []; app.rounds.push({ label: (m.drill ? 'تمرين ' : 'الكيم ') + m.round + ' · ' + (r.team < 0 ? 'تعادل' : r.team === 0 ? 'لفريقك ' + r.points : 'للخصم ' + r.points), feed: app.feed }); app.endOpen = true; }
+  showCallout(null); app.pinned = null;
+  renderAll();
+}
+function resultCard(s) {
+  const r = s.result, c = { p: r.type === 'domino' ? r.winner : r.blocker, who: 'نهاية الكيم', kind: 'result', sure: [], read: [], nums: [], alert: [] };
+  const pipsTxt = [0, 1, 2, 3].map(p => `${PN[p]} ${r.pips[p]}`).join(' · ');
+  if (r.type === 'domino') {
+    c.title = `${r.winner === 0 ? 'خلّصت أحجارك' : PN[r.winner] + ' خلّص أحجاره'}`;
+    c.sure.push(`${r.team === 0 ? 'فريقك' : 'فريق الخصم'} يأخذ <b>${r.points}</b> نقطة: مجموع الباقي بإيد الخصمين. (${pipsTxt})`);
+  } else {
+    c.title = `قفلة! قفلها ${r.blocker === 0 ? 'أنت' : PN[r.blocker]}`;
+    c.sure.push(`النقاط الباقية: ${pipsTxt}.`);
+    if (r.team < 0) c.sure.push('أقل لاعبين متعادلين وهم من فريقين مختلفين: ما تنحسب نقاط.');
+    else c.sure.push(`أقل لاعب: ${r.low.map(p => PN[p]).join(' و')} (${Math.min.apply(null, r.pips)} نقطة). ${r.team === 0 ? 'فريقك' : 'فريق الخصم'} يأخذ <b>${r.points}</b> نقطة.`);
+  }
+  c.sure.push(`يبدأ الكيم الجاي: ${r.next === 0 ? 'أنت' : PN[r.next]}، ${r.type === 'domino' ? (r.next === 0 ? 'لأنك الفائز' : 'لأنه الفائز') : (r.next === 0 ? 'لأنك القافل' : 'لأنه القافل') + '، حتى لو مو صاحب أقل نقاط'}.`);
+  if (app.grades.length) {
+    const g = app.grades, lost = g.reduce((a, x) => a + x.d, 0), same = g.filter(x => x.g === 1).length;
+    c.read.push(`قراراتك بهذا الكيم: ${g.length}، منها ${same} بمستوى المدرّب. مجموع ما خسرته من قيمة: ${lost.toFixed(1)} نقطة.`);
+    const worst = g.filter(x => x.g >= 3).sort((a, b) => b.d - a.d).slice(0, 3);
+    for (const w of worst) c.read.push(`راجع: نزّلت ${w.label}، والأفضل كان ${w.best} (فرق ${w.d.toFixed(1)}).`);
+  }
+  return c;
+}
+
+// ---------- التمارين ----------
+const DRILLS = {
+  open: 'أنت تفتح', reply66: 'الرد على الدوشيش', mid: 'منتصف الكيم', partner: 'صاحبك قريب يخلّص',
+  oppout: 'الخصم قريب يخلّص', block: 'قرار قفلة', end: 'نهاية الكيم'
+};
+function drillCond(kind, s, lg) {
+  const n = popcount(s.boardMask), c = E.counts(s);
+  if (kind === 'mid') return lg.length >= 3 && n >= 8 && n <= 13;
+  if (kind === 'partner') return lg.length >= 2 && c[2] <= 2 && c[0] >= 2;
+  if (kind === 'oppout') return lg.length >= 2 && (c[1] === 1 || c[3] === 1) && c[0] >= 2;
+  if (kind === 'end') return lg.length >= 2 && c[0] + c[1] + c[2] + c[3] <= 9 && c[0] >= 2;
+  if (kind === 'block') {
+    if (lg.length < 2) return false;
+    for (const mv of lg) { const t = E.cloneState(s); E.play(t, mv.id, mv.side); if (t.over && t.result.type === 'block') return true; }
+  }
+  return false;
+}
+function genDrill(kind, seed) {
+  for (let t = 0; t < 4000; t++) {
+    const sd = (seed + t * 7919) >>> 0, r = E.mulberry32(sd);
+    if (kind === 'open') return { s: E.createRound({ rng: r, starter: 0, reason: 'won' }), seed: sd };
+    if (kind === 'reply66') {
+      const s = E.createRound({ rng: r, first: true });
+      if (s.starter !== 3) continue;
+      E.play(s, D66, 'R'); if (E.legalMoves(s, 0).length < 2) continue;
+      return { s, seed: sd };
+    }
+    const s = E.createRound({ rng: r, first: r() < 0.35, starter: Math.floor(r() * 4), reason: 'won' });
+    while (!s.over) {
+      if (E.mustPass(s)) { E.pass(s); continue; }
+      if (s.turn === 0 && drillCond(kind, s, E.legalMoves(s, 0))) return { s, seed: sd };
+      const mv = E.policyMove(s, s.turn, r, 1.5); E.play(s, mv.id, mv.side);
+    }
+  }
+  return null;
+}
+// يعيد بناء شرح كل النزلات السابقة لموقف جاهز
+function rebuildFeed(sf) {
+  const s = E.createRound({ hands: sf.init, first: sf.first, starter: sf.starter, reason: sf.reason }), feed = [startCard(s)];
+  app.sure = new Set();
+  const rng = E.mulberry32(app.seed || 1);
+  for (const ev of sf.hist) {
+    const e2 = ev.type === 'pass' ? E.pass(s) : E.play(s, ev.id, ev.side === 'O' ? 'R' : ev.side);
+    const post = s.over ? null : E.infer(s, 0, { N: 1500, base: true, rng });
+    const c = explainEvent(e2, s, post); c.tid = e2.type === "play" ? e2.id : -1; feed.unshift(c);
+  }
+  return { s, feed };
+}
+function startDrill(kind, seed) {
+  const g = genDrill(kind, seed || newSeed());
+  if (!g) return;
+  app.kind = kind; app.seed = g.seed;
+  if (!app.match || app.match.drill !== true) app.match = { score: [0, 0], target: 151, round: 0, next: null, nextReason: null, drill: true };
+  app.match.score = [0, 0]; app.match.round = 0;
+  const rb = rebuildFeed(g.s);
+  rb.s.reason = kind === 'open' ? 'won' : rb.s.reason;
+  startRound({ state: rb.s, feed: rb.feed, seed: g.seed });
+}
+
+// ---------- الطاولة الكاملة: القطع القابلة للتخصيص ----------
+const WDEF = {
+  status: { t: 'الحالة', w: 230, side: 'l', fy: 0.075, mh: 0.2 },
+  block: { t: 'حساب القفلة', w: 240, side: 'l', fy: 0.545, mh: 0.215 },
+  trail: { t: 'شريط الحركات', w: 330, side: 'l', fy: 0.775, mh: 0.215 },
+  tiles: { t: 'أحجار كل رقم', w: 250, side: 'r', fy: 0.075, mh: 0.235 },
+  grades: { t: 'تقييم نزلاتك', w: 250, side: 'r', fy: 0.545, mh: 0.215 },
+  who: { t: 'منو عنده شنو', w: 340, side: 'r', fy: 0.775, mh: 0.215 },
+  coach: { t: 'رأي المدرّب كقائمة', w: 360, side: 'l', fy: 0.075, fx: 0.2, mh: 0.75 },
+  guess: { t: 'تخمين الأيادي', w: 340, side: 'r', fy: 0.075, fx: 0.2, mh: 0.75 }
+};
+const WPRESETS = {
+  priority: { status: 'fix', who: 'fix', block: 'fix', trail: 'fix', guess: 'hover', tiles: 'hover', grades: 'hover', coach: 'hover' },
+  all: { status: 'fix', block: 'fix', trail: 'fix', tiles: 'fix', grades: 'fix', who: 'fix', coach: 'hover', guess: 'hover' },
+  clean: { status: 'hover', block: 'hover', trail: 'fix', tiles: 'hover', grades: 'hover', who: 'hover', coach: 'hover', guess: 'hover' },
+  study: { status: 'fix', block: 'fix', trail: 'fix', tiles: 'fix', grades: 'hover', who: 'fix', coach: 'fix', guess: 'hover' }
+};
+const WMODE = { fix: 'ثابتة', hover: 'عند المرور', off: 'مخفية' };
+const WSPOTS = { tl: 'أعلى يسار', ml: 'وسط يسار', bl: 'أسفل يسار', tc: 'أعلى الوسط', bc: 'أسفل الوسط', tr: 'أعلى يمين', mr: 'وسط يمين', br: 'أسفل يمين' };
+const SPOTXY = { tl: ['l', 0.075], ml: ['l', 0.42], bl: ['l', 0.775], tr: ['r', 0.075], mr: ['r', 0.42], br: ['r', 0.775], tc: ['c', 0.075], bc: ['c', 0.62] };
+const CPOS = { hand: 'ثابت فوق إيدك', tc: 'ثابت أعلى الوسط', bl: 'ثابت أسفل يسار', br: 'ثابت أسفل يمين', seat: 'يتنقل جنب اللاعب اللي لعب' };
+function wmodes() {
+  if (app.settings.v !== 3) { app.settings.v = 3; app.settings.textOnly = false; app.settings.cpos = 'hand'; app.settings.calloutSec = -1; app.settings.wmode = Object.assign({}, WPRESETS.priority); }
+  if (!app.settings.wmode) app.settings.wmode = Object.assign({}, WPRESETS.priority);
+  for (const k in WDEF) if (!app.settings.wmode[k]) app.settings.wmode[k] = WPRESETS.priority[k];
+  if (!app.settings.wpos) app.settings.wpos = {};
+  if (app.settings.ghosts == null) app.settings.ghosts = true;
+  if (app.settings.calloutSec == null) app.settings.calloutSec = 5;
+  if (!app.settings.wspot) app.settings.wspot = {};
+  if (app.settings.alpha == null) app.settings.alpha = 0.75;
+  if (!app.settings.cpos) app.settings.cpos = 'hand';
+  if (app.settings.textOnly == null) app.settings.textOnly = true;
+  if (app.settings.handPct == null) app.settings.handPct = true;
+  return app.settings.wmode;
+}
+const isNarrow = () => window.matchMedia('(max-width: 1000px)').matches;
+function wPos(k, W, H) {
+  const d = WDEF[k], p = app.settings.wpos[k], sp = app.settings.wspot[k];
+  if (p) return `left:${Math.max(0, Math.min(W - 120, p.fx * W))}px;top:${Math.max(54, Math.min(H - 40, p.fy * H))}px;`;
+  if (sp && SPOTXY[sp]) {
+    const [side, fy] = SPOTXY[sp], top = Math.max(56, fy * H);
+    if (side === 'c') return `left:${Math.round(W / 2 - d.w / 2)}px;top:${top}px;`;
+    return (side === 'l' ? 'left:14px;' : 'right:14px;') + `top:${top}px;`;
+  }
+  const off = d.fx != null ? d.fx * W : 14, top = Math.max(56, d.fy * H);
+  return (d.side === 'l' ? `left:${off}px;` : `right:${off}px;`) + `top:${top}px;`;
+}
+function wBody(k) {
+  const s = app.s, post = app.post;
+  if (k === 'status') {
+    if (s.over) return '<b>انتهى الكيم</b>';
+    const lead = E.tempoLeader(s);
+    return `<div>الدور: <b class="${PCLS[s.turn]}">${PN[s.turn]}</b></div><div>الطرفين: <b>${s.L < 0 ? 'الطاولة فارغة' : NUM[s.L] + ' | ' + NUM[s.R]}</b></div><div>اليد عند: <b class="${PCLS[lead]}">${PN[lead]}</b> <span class="crown">اليد</span></div><small class="op">اللي يخلّص أول إذا ما قال أحد ماكو بعد هذه اللحظة.</small>`;
+  }
+  if (k === 'block') {
+    if (s.over || !post) return '<span class="op">يرجع مع الكيم الجاي.</span>';
+    const mine = pipsOf(s.hands[0]), ex = [1, 2, 3].map(p => post.expPips(p));
+    const mx = Math.max(mine, ...ex, 1);
+    let win = 0, tie = 0;
+    for (let q = 0; q < post.n; q++) {
+      const pn = pipsOf(post.S[q * 3]), pp = pipsOf(post.S[q * 3 + 1]), pv = pipsOf(post.S[q * 3 + 2]);
+      const us = Math.min(mine, pp), th = Math.min(pn, pv);
+      if (us < th) win += post.w[q]; else if (us === th) tie += post.w[q];
+    }
+    const rows = [[2, ex[1]], [3, ex[2]], [1, ex[0]], [0, mine]].sort((a, b) => a[1] - b[1]);
+    return rows.map(([p, v]) => `<div class="pbar"><span class="${PCLS[p]}">${PN[p]}</span><i><u class="${PCLS[p]}" style="width:${Math.round(v / mx * 100)}%"></u></i><b>${p === 0 ? v : '≈' + v.toFixed(0)}</b></div>`).join('') +
+      `<div class="sep">لو انقفلت هسه: الأقل غالباً <b class="${PCLS[rows[0][0]]}">${PN[rows[0][0]]}</b>، وفريقك يفوز <b class="${win >= 0.5 ? 'good' : 'bad'}">${pct(win)}</b>${tie > 0.02 ? ` (تعادل ${pct(tie)})` : ''}.</div>`;
+  }
+  if (k === 'tiles') {
+    const n = app.tnum != null ? app.tnum : (s.L >= 0 ? s.L : 6);
+    let h = '<div class="chipsel">' + NUM.map((x, i) => `<button type="button" class="${i === n ? 'on' : ''}" data-tnum="${i}">${x}</button>`).join('') + '</div>';
+    const ids = []; for (let b = 0; b < 7; b++) ids.push(TID[n][b]);
+    const uniq = Array.from(new Set(ids));
+    const left = uniq.filter(id => !(s.boardMask & (1 << id)));
+    h += `<div class="op">الباقي من ${AL[n]}: ${left.length} (بإيدك ${uniq.filter(id => s.hands[0] & (1 << id)).length})</div>`;
+    for (const id of left) {
+      if (s.hands[0] & (1 << id)) { h += `<div class="trow"><span>${thtml(TB[id], TA[id], 'h mini')}</span><span class="me">بإيدك</span></div>`; continue; }
+      if (!post) { const q = [1, 2, 3].find(p => s.hands[p] & (1 << id)); h += `<div class="trow"><span>${thtml(TB[id], TA[id], 'h mini')}</span><span>${PN[q]}</span></div>`; continue; }
+      h += `<div class="trow"><span>${thtml(TB[id], TA[id], 'h mini')}</span><div class="tbars">${[1, 2, 3].map(p => { const v = post.pTile(id, p); return `<div><span>${PN[p]} ${pct(v)}</span><i><u class="${PCLS[p]}" style="width:${Math.round(v * 100)}%"></u></i></div>`; }).join('')}</div></div>`;
+    }
+    return h;
+  }
+  if (k === 'grades') {
+    const g = app.grades;
+    if (!g.length) return '<span class="op">قراراتك بهذا الكيم تطلع هنا مع تقييمها.</span>';
+    const lost = g.reduce((a, x) => a + x.d, 0), same = g.filter(x => x.g === 1).length;
+    return g.slice().reverse().map(x => `<div class="g"><span class="dot gd${x.g}"></span><span>${x.label}</span><b class="gl${x.g}">${['', 'ممتازة', 'جيدة', 'مقبولة', 'مكلفة'][x.g]}</b>${x.d > 0.05 ? `<small>−${x.d.toFixed(1)}</small>` : ''}</div>`).join('') + `<div class="sep">${g.length} قرارات · ${same} بمستوى المدرّب · خسرت <b>${lost.toFixed(1)}</b> نقطة</div>`;
+  }
+  if (k === 'who') {
+    if (!post) return '<span class="op">يرجع مع الكيم الجاي.</span>';
+    let t = '<table class="wt"><thead><tr><th></th>' + NUM.map(x => `<th>${x}</th>`).join('') + '<th>نقاط</th></tr></thead><tbody>';
+    for (const p of [1, 2, 3]) {
+      t += `<tr><th class="${PCLS[p]}">${PN[p]}</th>`;
+      for (let n = 0; n < 7; n++) { const v = post.pHasMask(p, NUMMASK[n]); t += v < 0.0005 ? '<td class="x">✕</td>' : `<td class="hv" style="--v:${v.toFixed(2)}">${Math.round(v * 100)}</td>`; }
+      t += `<td>${post.expPips(p).toFixed(0)}</td></tr>`;
+    }
+    return t + '</tbody></table><small class="op">احتمال أن عنده حجر واحد على الأقل من الرقم. ✕ يعني ماكو أو مستحيل.</small>';
+  }
+  if (k === 'trail') return trailHTML();
+  if (k === 'coach') return adviceHTML();
+  if (k === 'guess') return guessHTML();
+  return '';
+}
+function trailHTML() {
+  const f = app.feed.slice().reverse();
+  const short = c => c.kind === 'start' ? 'البداية' : c.kind === 'result' ? 'النهاية' : c.kind === 'pass' ? 'ماكو' : (c.tid >= 0 ? tname(c.tid) : '…');
+  return `<div class="dots">${f.map(c => `<button type="button" class="d ${PCLS[c.p] || ''} ${c.kind === 'pass' ? 'mk' : ''} ${c.grade ? 'gb' + c.grade.g : ''} ${app.pinned === c.uid ? 'pin' : ''}" data-dot="${c.uid}" title="${PN[c.p] || ''}">${short(c)}</button>`).join('')}</div><button type="button" class="linkbtn" data-act="history">السجل الكامل والكيمات السابقة</button>`;
+}
+function renderWidgets() {
+  const box = $('#widgets'), M = wmodes(), felt = $('#table'), W = felt.clientWidth, H = felt.clientHeight, narrow = isNarrow();
+  const open = new Set($$('.w.open', box).map(x => x.dataset.w));
+  const scrolls = {}; $$('.w .wb', box).forEach(x => { scrolls[x.parentNode.dataset.w] = x.scrollTop; });
+  let h = '';
+  for (const k in WDEF) {
+    const m = M[k]; if (m === 'off') continue;
+    const d = WDEF[k], p = wPos(k, W, H), mh = Math.round(d.mh * H);
+    h += `<section class="w ${m === 'hover' ? 'hv' : ''} ${open.has(k) ? 'open' : ''}" data-w="${k}" style="${narrow ? '' : p + `max-height:${mh}px;`}--ww:${d.w}px"><header><b>${d.t}</b><span class="wm">${Object.keys(WMODE).map(x => `<button type="button" data-wm="${x}" class="${x === m ? 'on' : ''}" title="${WMODE[x]}" aria-label="${d.t}: ${WMODE[x]}">${x === 'fix' ? 'ثابتة' : x === 'hover' ? 'مرور' : '✕'}</button>`).join('')}</span></header><div class="wb">${wBody(k)}</div></section>`;
+  }
+  box.innerHTML = h;
+  $$('.w .wb', box).forEach(x => { const k = x.parentNode.dataset.w; if (scrolls[k]) x.scrollTop = scrolls[k]; });
+}
+
+// ---------- الرسم ----------
+function renderScore() {
+  const m = app.match;
+  $('#sc-us').textContent = m.score[0]; $('#sc-them').textContent = m.score[1];
+  $('#round-meta').textContent = m.drill ? 'تمرين: ' + DRILLS[app.kind] : `الكيم ${m.round} · إلى ${m.target}`;
+  $('#seedtag').textContent = '#' + app.seed;
+}
+function renderStrip() {
+  const s = app.s; let c = '';
+  for (let n = 0; n < 7; n++) {
+    const mine = popcount(s.hands[0] & NUMMASK[n]), out = 7 - popcount(s.boardMask & NUMMASK[n]) - mine;
+    const end = !s.over && s.L >= 0 && (n === s.L || n === s.R);
+    c += `<button type="button" class="nb${out === 0 ? ' zero' : out === 1 ? ' one' : ''}${end ? ' end' : ''}" data-tnum="${n}" title="الباقي من ${AL[n]} عند غيرك: ${out}، بإيدك: ${mine}"><small>${NUM[n]}</small><b>${out}</b></button>`;
+  }
+  $('#nstrip').innerHTML = c;
+}
+function renderInfo() { renderScore(); renderStrip(); renderSeats(); renderWidgets(); }
+function lastEvOf(p) { const h = app.s.hist; for (let i = h.length - 1; i >= 0 && i >= h.length - 4; i--) if (h[i].p === p) return h[i]; return null; }
+function renderSeats() {
+  const s = app.s, open = app.settings.openHands || s.over, post = app.post, lead = s.over ? -1 : E.tempoLeader(s);
+  for (const p of [1, 2, 3]) {
+    const el = $('#seat' + p), n = popcount(s.hands[p]);
+    let t = '';
+    if (open) for (const id of bitsOf(s.hands[p])) t += thtml(TA[id], TB[id], 'v tiny'); else for (let i = 0; i < n; i++) t += '<i class="back"></i>';
+    const v = []; for (let x = 0; x < 7; x++) if (s.voidM[p] & (1 << x)) v.push(`<span class="mk">${NUM[x]}</span>`);
+    const le = lastEvOf(p), bub = le ? (le.type === 'pass' ? '<span class="bub mako">ماكو</span>' : `<span class="bub">${thtml(TB[le.id], TA[le.id], 'h mini')}</span>`) : '';
+    let likely = '', more = '';
+    if (post && n) {
+      const nums = [0, 1, 2, 3, 4, 5, 6].map(x => [post.pHasMask(p, NUMMASK[x]), x]).filter(x => x[0] > 0.0005).sort((a, b) => b[0] - a[0]);
+      likely = nums.slice(0, 3).map(([v, x]) => `<div class="lk"><span>${NUM[x]}</span><i><u style="width:${Math.round(v * 100)}%"></u></i><b>${pct(v)}</b></div>`).join('');
+      if (p === 2) { const g = guessFor(post, s, 2); likely += `<div class="pg">الأرجح بإيده: ${g.tiles.slice(0, 3).map(x => `<span>${thtml(TB[x[1]], TA[x[1]], 'h mini')} ${x[0] > 0.995 ? 'أكيد' : pct(x[0])}</span>`).join(' ')}</div>`; }
+      more = `<div class="more">${nums.slice(3).map(([v, x]) => `<div class="lk"><span>${NUM[x]}</span><i><u style="width:${Math.round(v * 100)}%"></u></i><b>${pct(v)}</b></div>`).join('')}<div class="op">نقاط متوقعة بإيده: ${post.expPips(p).toFixed(0)}</div></div>`;
+    }
+    el.className = `seat s${p} ${PCLS[p]}${!s.over && s.turn === p ? ' turn' : ''}`;
+    el.innerHTML = `<div class="seat-h"><b>${PN[p]}</b><span class="cnt">${n}</span>${lead === p ? '<span class="crown">اليد</span>' : ''}${bub}</div><div class="seat-t">${t || '<span class="done">خلّص</span>'}</div><div class="voids">${v.length ? 'ماكو: ' + v.join(' ') : ''}</div>${likely}${more}`;
+  }
+  $('#handbox').classList.toggle('lead', lead === 0);
+}
+function snakeLayout(chain, s, maxW, gap) {
+  const out = []; let dir = 1, x = 0, yc = s, prev = null;
+  for (const c of chain) {
+    const dbl = c.l === c.r, wd = dbl ? s : 2 * s;
+    const fits = dir > 0 ? x + wd <= maxW : x - wd >= 0;
+    const t = { c, dbl };
+    if (fits || !prev) {
+      if (dbl) { t.v = true; t.w = s; t.h = 2 * s; t.x = dir > 0 ? x : x - s; t.y = yc - s; t.a = c.l; t.b = c.r; }
+      else { t.v = false; t.w = 2 * s; t.h = s; t.x = dir > 0 ? x : x - 2 * s; t.y = yc - s / 2; t.a = dir > 0 ? c.l : c.r; t.b = dir > 0 ? c.r : c.l; }
+      x += dir * (wd + gap);
+    } else {
+      t.v = true; t.w = s; t.h = 2 * s; t.a = c.l; t.b = c.r; t.turn = true;
+      t.x = dir > 0 ? prev.x + prev.w - s : prev.x; t.y = prev.y + prev.h + gap;
+      yc = t.y + 1.5 * s; dir = -dir; x = dir > 0 ? t.x + s + gap : t.x - gap;
+    }
+    t.dir = dir; t.yc = yc; out.push(t); prev = t;
+  }
+  let x0 = 1e9, x1 = -1e9, y1 = 0;
+  for (const t of out) { x0 = Math.min(x0, t.x); x1 = Math.max(x1, t.x + t.w); y1 = Math.max(y1, t.y + t.h); }
+  return { tiles: out, w: x1 - x0, h: y1, x0, endDir: dir, endX: x };
+}
+function ghostHTML(L, s0) {
+  const s = app.s, an = app.an;
+  if (!app.settings.ghosts || !an || !app.revealed || s.turn !== 0 || s.over || s.L < 0) return '';
+  const first = L.tiles[0], last = L.tiles[L.tiles.length - 1], used = { L: 0, R: 0 };
+  return an.moves.map((r, i) => {
+    const side = s.L === s.R ? 'R' : r.side, k = used[side]++;
+    const ex = r.exposed, cov = r.covered, dbl = TD[r.id];
+    let x, y, a, b, v = dbl;
+    if (side === 'L') { x = first.x - L.x0 - (dbl ? s0 : 2 * s0) - 4; y = (first.v ? first.y + s0 / 2 : first.y) - (dbl ? s0 / 2 : 0); a = ex; b = cov; }
+    else if (last.dir > 0) { x = last.x - L.x0 + last.w + 4; y = (last.v && !last.dbl ? last.y + s0 : last.v ? last.y + s0 / 2 : last.y) - (dbl ? s0 / 2 : 0); a = cov; b = ex; }
+    else { x = last.x - L.x0 - (dbl ? s0 : 2 * s0) - 4; y = (last.v && !last.dbl ? last.y + s0 : last.v ? last.y + s0 / 2 : last.y) - (dbl ? s0 / 2 : 0); a = ex; b = cov; }
+    y += k * (s0 + 30) * (side === 'L' ? -1 : 1);
+    const why = r.why ? `<div class="gwhy"><b>${moveLabel(r, s)}</b><ul>${r.why.pros.slice(0, 4).map(t => `<li class="p">${t}</li>`).join('')}${r.why.cons.slice(0, 3).map(t => `<li class="c">${t}</li>`).join('')}</ul></div>` : '';
+    return `<div class="gw${i === 0 ? ' best' : ''}${y > L.h / 2 ? ' up' : ''}" style="left:${x}px;top:${y}px" data-end="${side}"><button type="button" class="tile ${v ? 'v' : 'h'} gtile" data-play="${r.id}:${r.side}" aria-label="نزّل ${moveLabel(r, s)}"><b class="hf n${a}"></b><b class="hf n${b}"></b></button><span class="gb">${i === 0 ? 'اختيار المدرّب · ' : ''}فوز ${pct(r.winP)} · ${sgn(r.ev)}</span>${why}</div>`;
+  }).join('');
+}
+function renderBoard() {
+  const s = app.s, box = $('#chainbox'), el = $('#chain');
+  $('#endsbar').innerHTML = s.L < 0 ? '' : `الطرفين: <b class="endtag" data-end="L">${NUM[s.L]}</b> و <b class="endtag" data-end="R">${NUM[s.R]}</b>`;
+  if (!s.chain.length) { el.innerHTML = '<div class="empty">الطاولة فارغة. أول حجر يفتح الكيم.</div>'; el.style.width = ''; el.style.height = ''; return; }
+  const ghostRoom = app.settings.ghosts && app.revealed && app.an && s.turn === 0 ? 1 : 0;
+  const W = Math.max(200, box.clientWidth - 12), H = Math.max(120, box.clientHeight - 12);
+  let s0 = 42, L;
+  for (; s0 >= 13; s0--) { L = snakeLayout(s.chain, s0, W - ghostRoom * 4 * s0, 3); if (L.h <= H) break; }
+  const h = s.hist; let last = -1; for (let i = h.length - 1; i >= 0; i--) if (h[i].type === 'play') { last = h[i].id; break; }
+  const n = L.tiles.length;
+  el.style.width = L.w + 'px'; el.style.height = L.h + 'px'; el.style.setProperty('--cu', s0 + 'px');
+  el.innerHTML = L.tiles.map((t, i) => {
+    const endA = i === 0 ? 'L' : '', endB = i === n - 1 ? 'R' : '';
+    const ends = [endA, endB].filter(Boolean).join(' ');
+    const openFirst = i === 0 && !t.dbl, openLast = i === n - 1 && !t.dbl;
+    const aIsL = t.v ? true : t.dir > 0;
+    const oa = (openFirst && aIsL) || (openLast && !aIsL), ob = (openFirst && !aIsL) || (openLast && aIsL);
+    return `<span class="tile ${t.v ? 'v' : 'h'}${t.c.id === last ? ' new' : ''}${ends ? ' endt' : ''}${t.dbl && ends ? ' opent' : ''}" data-tid="${t.c.id}" ${ends ? `data-end="${ends}"` : ''} style="left:${t.x - L.x0}px;top:${t.y}px"><b class="hf n${t.a}${oa ? ' open' : ''}"></b><b class="hf n${t.b}${ob ? ' open' : ''}"></b></span>`;
+  }).join('') + ghostHTML(L, s0);
+  markTile();
+}
+function markTile() {
+  $$('#chain .tile.lit').forEach(x => x.classList.remove('lit'));
+  const c = app.callout && app.callout.c;
+  if (c && c.tid >= 0) { const t = $(`#chain .tile[data-tid="${c.tid}"]`); if (t) t.classList.add('lit'); }
+}
+function renderHand() {
+  const s = app.s, el = $('#hand'), mine = !s.over && s.turn === 0 && app.an;
+  const can = new Set(mine ? app.an.moves.map(r => r.id) : []);
+  let h = '';
+  const pc = {}, show = mine && app.revealed && app.settings.handPct;
+  if (show) for (const r of app.an.moves) if (!pc[r.id] || r.score > pc[r.id].score) pc[r.id] = r;
+  const bestId = show && app.an.moves[0] ? app.an.moves[0].id : -1;
+  for (const id of bitsOf(s.hands[0])) {
+    const r = pc[id], tag = r ? ` data-pct="${Math.round(r.winP * 100)}%&#10;${(r.ev >= 0 ? '+' : '−') + Math.abs(r.ev).toFixed(1)}" title="فوز فريقك ${pct(r.winP)} · القيمة ${(r.ev >= 0 ? '+' : '−') + Math.abs(r.ev).toFixed(1)}"` : '';
+    h += `<button type="button" class="tile v big ${mine ? (can.has(id) ? 'can' : 'cant') : ''}${app.sel === id ? ' sel' : ''}${id === bestId ? ' bestp' : ''}" data-id="${id}" ${mine && can.has(id) ? '' : 'disabled'} aria-label="${tname(id)}${r ? '، فوز ' + pct(r.winP) : ''}"${tag}><b class="hf n${TA[id]}"></b><b class="hf n${TB[id]}"></b></button>`;
+  }
+  el.innerHTML = h || '<span class="done">خلّصت أحجارك</span>';
+  $('#handinfo').textContent = `${popcount(s.hands[0])} أحجار · ${pipsOf(s.hands[0])} نقطة`;
+}
+function renderActions() {
+  const s = app.s, el = $('#actions'); let h = '';
+  if (s.over) {
+    const m = app.match, done = !m.drill && (m.score[0] >= m.target || m.score[1] >= m.target);
+    if (m.drill) h = `<button class="pri" data-act="drill">تمرين جديد من نفس النوع</button><button data-act="replay">أعد نفس الموقف</button>`;
+    else if (done) h = `<span class="final">${m.score[0] >= m.target ? 'فريقك فاز باللعبة' : 'فريق الخصم فاز باللعبة'} (${m.score[0]} : ${m.score[1]})</span><button class="pri" data-act="match">لعبة جديدة</button>`;
+    else h = `<button class="pri" data-act="next">الكيم التالي</button><button data-act="replay">أعد نفس التوزيعة</button>`;
+    if (app.endOpen === false) h += '<button data-act="end-show">النتيجة</button>';
+  } else if (app.pending) h = `<button class="pri" data-act="step">التالي ◂</button><span class="hint">خطوة بخطوة</span>`;
+  else if (s.turn === 0 && app.an && app.sel != null) {
+    const opts = app.an.moves.filter(r => r.id === app.sel);
+    h = opts.map(r => `<button class="pri" data-play="${r.id}:${r.side}">نزّل ${moveLabel(r, s)}</button>`).join('') + '<button data-act="unsel">إلغاء</button>';
+  } else if (s.turn === 0 && app.an && !app.revealed) h = `<span class="hint">دورك. فكّر: منو قال ماكو؟ شكد باقي من الطرفين؟ شنو يحتاج صاحبك؟</span><button class="pri" data-act="reveal">فكّرت، اكشف رأي المدرّب</button>`;
+  else if (s.turn === 0 && app.an) h = `<span class="hint">${app.settings.ghosts ? 'اسحب الحجر أو اضغط الحجر الشفاف على الطاولة. مرّ عليه حتى تشوف أسبابه.' : 'اسحب الحجر إلى الطرف أو اضغط عليه.'}</span>`;
+  else if (s.turn === 0) h = '<span class="hint">المدرّب يحسب الاحتمالات…</span>';
+  else h = `<span class="hint">دور ${PN[s.turn]}…</span>`;
+  el.innerHTML = h;
+}
+function meter(label, v, cls) { return `<div class="mt ${cls || ''}"><span>${label}</span><i><u style="width:${Math.round(v * 100)}%"></u></i><b>${pct(v)}</b></div>`; }
+function candHTML(r, i, s, an) {
+  const w = r.why, lab = moveLabel(r, s);
+  let h = `<div class="cand${i === 0 ? ' best' : ''}"><div class="cand-h">${thtml(TB[r.id], TA[r.id], 'h sm')}<div><b>${lab}</b><small>الطرفين يصيرون: ${NUM[r.L]} | ${NUM[r.R]}</small></div>${i === 0 ? '<span class="pill">اختيار المدرّب</span>' : `<span class="pill dim">${sgn(r.score - an.moves[0].score)}</span>`}</div>`;
+  h += '<div class="mts">' + meter('فوز فريقك بالكيم', r.winP, 'win') + (r.kind === 'normal' ? meter('يمينك يقول ماكو', r.pNextPass, 'nx') + meter(popcount(s.hands[2]) === 1 ? 'صاحبك يخلّص إذا بقوا الطرفين' : 'صاحبك عنده رد', r.pPartnerCan, 'pt') : '') + `<div class="mt ev"><span>القيمة المتوقعة</span><b>${sgn(r.ev)} نقطة</b></div></div>`;
+  if (w.pros.length) h += `<ul class="pros">${w.pros.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  if (w.cons.length) h += `<ul class="cons">${w.cons.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  return h + `<button class="sec-btn" data-play="${r.id}:${r.side}">نزّل هذا</button></div>`;
+}
+function adviceHTML() {
+  const s = app.s;
+  if (s.over) return '<span class="op">انتهى الكيم.</span>';
+  if (s.turn !== 0) return `<span class="op">يظهر هنا لما يجي دورك. هسه دور ${PN[s.turn]}.</span>`;
+  if (app.thinking || !app.an) return '<span class="op">المدرّب يحسب الاحتمالات…</span>';
+  const an = app.an;
+  if (!app.revealed) return '<span class="op">فكّر أول، ثم اضغط «اكشف رأي المدرّب» جنب إيدك.</span>';
+  return an.moves.map((r, i) => candHTML(r, i, s, an)).join('') + `<p class="fine">الأرقام من ${an.post.exact ? 'تعداد كل التوزيعات الممكنة (' + an.post.n + ')' : 'محاكاة ' + COACH.K + ' توزيعة ممكنة موزونة بقراءة لعب كل لاعب'}.</p>`;
+}
+function renderAdvice() { renderWidgets(); }
+function topHands(post, p, k) {
+  const j = post.j(p), m = new Map();
+  for (let q = 0; q < post.n; q++) { const h = post.S[q * 3 + j]; m.set(h, (m.get(h) || 0) + post.w[q]); }
+  return Array.from(m.entries()).sort((x, y) => y[1] - x[1]).slice(0, k);
+}
+function guessFor(post, s, p) {
+  const j = post.j(p), n = post.counts[j];
+  const tiles = post.unseen.map(id => [post.pTile(id, p), id, post.base.tile[id][j]]).filter(x => x[0] > 0.004).sort((x, y) => y[0] - x[0]);
+  const nums = [0, 1, 2, 3, 4, 5, 6].map(x => [post.pHasMask(p, NUMMASK[x]), x]).sort((x, y) => y[0] - x[0]);
+  return { n, tiles, nums, combos: topHands(post, p, 3), pips: post.expPips(p) };
+}
+function guessHTML() {
+  const s = app.s, post = app.post;
+  if (!post) return '<span class="op">انتهى الكيم، والأحجار كلها مكشوفة.</span>';
+  let h = '';
+  for (const p of [2, 1, 3]) {
+    const g = guessFor(post, s, p);
+    if (!g.n) continue;
+    h += `<div class="gs ${PCLS[p]}"><b class="${PCLS[p]}">${PN[p]} · باقي له ${cntW(g.n)}</b>`;
+    h += g.tiles.slice(0, Math.max(g.n + 2, 4)).map(([v, id, b]) => `<div class="gt"><span>${thtml(TB[id], TA[id], 'h mini')} ${tname(id)}</span><i><u class="${PCLS[p]}" style="width:${Math.round(v * 100)}%"></u></i><b>${v > 0.995 ? 'أكيد' : pct(v)}</b></div>`).join('');
+    if (g.combos[0][1] >= 0.04) h += `<div class="combo"><small>أرجح تركيبة كاملة ${pct(g.combos[0][1])}:</small> ${bitsOf(g.combos[0][0]).map(id => thtml(TB[id], TA[id], 'h mini')).join(' ')}</div>`;
+    if (p === 2) h += `<div class="op">أحسن رقم توصله: <b class="prt">${AL[g.nums[0][1]]}</b>${g.nums[1][0] >= 0.5 ? ' ثم ' + AL[g.nums[1][1]] : ''}</div>`;
+    h += '</div>';
+  }
+  return h;
+}
+
+// ---------- بطاقة آخر نزلة: تطلع جنب اللاعب وتنكمش لشريط الحركات ----------
+const strip = h => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function calloutHTML(c, pinned) {
+  const nav = pinned ? `<div class="cnav"><button type="button" data-act="c-prev" aria-label="النزلة السابقة">◂ السابقة</button><button type="button" data-act="c-next" aria-label="النزلة التالية">التالية ▸</button><button type="button" data-act="c-unpin">سكّر</button></div>` : app.settings.calloutSec === -1 ? `<div class="cnav"><button type="button" class="pri" data-act="c-dismiss">${app.pending ? 'التالي ◂' : 'تم، أخفِ الشرح'}</button></div><small class="op">أو اضغط بأي مكان على الطاولة</small>` : `<div class="ctimer"><u></u></div><small class="op">${app.settings.calloutSec ? 'تختفي بعد ثواني · مرّ عليها حتى تبقى' : 'تبقى لحد النزلة الجاية'}</small>`;
+  return cardHTML(c) + nav;
+}
+function placeCallout(c) {
+  const el = $('#callout'), cp = app.settings.cpos || 'hand'; el.className = 'callout ' + (app.settings.textOnly ? 'textonly ' : '') + (cp !== 'seat' ? 'fix-' + cp : 'at' + (c.kind === 'start' || c.kind === 'result' ? 'c' : c.p));
+}
+function showCallout(c, opts) {
+  opts = opts || {};
+  const el = $('#callout'); clearTimeout(app.cTimer);
+  if (!c) { el.hidden = true; app.callout = null; markTile(); return; }
+  app.callout = { c, pinned: !!opts.pinned, peek: !!opts.peek };
+  el.innerHTML = calloutHTML(c, opts.pinned); placeCallout(c); el.hidden = false;
+  el.classList.remove('fly'); markTile();
+  const sec = app.settings.calloutSec;
+  if (!opts.pinned && !opts.peek && sec > 0) {
+    const u = el.querySelector('.ctimer u'); if (u) { u.style.transition = 'none'; u.style.width = '100%'; requestAnimationFrame(() => { u.style.transition = `width ${sec}s linear`; u.style.width = '0%'; }); }
+    app.cTimer = setTimeout(flyAway, sec * 1000);
+  }
+}
+function flyAway() {
+  const el = $('#callout'); if (el.hidden || !app.callout || app.callout.pinned) return;
+  if (el.matches(':hover')) { app.cTimer = setTimeout(flyAway, 800); return; }
+  el.classList.add('fly'); setTimeout(() => { if (el.classList.contains('fly')) { el.hidden = true; el.classList.remove('fly'); app.callout = null; markTile(); } }, 380);
+}
+function cardByUid(u) { return app.feed.find(x => x.uid === u); }
+function stepPinned(dir) {
+  if (!app.callout) return;
+  const f = app.feed.slice().reverse(), i = f.indexOf(app.callout.c), j = i + dir;
+  if (j >= 0 && j < f.length) { app.pinned = f[j].uid; showCallout(f[j], { pinned: true }); renderWidgets(); }
+}
+
+// ---------- السجل الكامل ----------
+function rowHTML(c) {
+  const sum = strip((c.grade && c.grade.label) || (c.read && c.read[0]) || (c.sure && c.sure[0]) || '');
+  return `<button type="button" class="frow ${PCLS[c.p] || ''} ${c.kind || ''}" data-card="${c.uid}"><i></i><span class="ft">${c.title}</span><span class="fs">${sum}</span></button>`;
+}
+function feedListHTML(f, openSet) {
+  let h = '', cur = null;
+  for (const c of f) {
+    const g = c.k == null ? (c.kind === 'result' ? 'نهاية الكيم' : 'بداية الكيم') : 'الدورة ' + (Math.floor(c.k / 4) + 1);
+    if (g !== cur) { h += `<div class="fgroup"><span>${g}</span></div>`; cur = g; }
+    h += openSet.has(c.uid) ? cardHTML(c).replace('<article class="card', `<article data-card="${c.uid}" class="card`) : rowHTML(c);
+  }
+  return h;
+}
+function renderDrawer() {
+  const sel = $('#d-round'), rounds = (app.rounds || []).slice();
+  const curLabel = `الكيم الحالي (${app.match.round})`;
+  const opts = [`<option value="cur">${curLabel}</option>`].concat(rounds.map((r, i) => `<option value="${i}">${r.label}</option>`).reverse());
+  const v = app.drawerRound || 'cur';
+  sel.innerHTML = opts.join(''); sel.value = v;
+  const f = v === 'cur' ? app.feed : rounds[+v].feed;
+  if (!app.openCards) app.openCards = new Set();
+  $('#dfeed').innerHTML = feedListHTML(f, app.openCards);
+}
+function renderFeed() { f_uids(); if (!$('#drawer').hidden) renderDrawer(); }
+function f_uids() { app.feed.forEach(c => { if (c.uid == null) c.uid = ++app.uid; }); }
+
+// ---------- لوحة نهاية الكيم ----------
+function renderEnd() {
+  const s = app.s, el = $('#endov');
+  if (!s.over || !s.scored || app.endOpen === false) { el.hidden = true; return; }
+  const c = app.feed[0];
+  el.innerHTML = `<button type="button" class="x" data-act="end-close" aria-label="سكّر وشوف الطاولة">✕</button>` + cardHTML(c) + `<div class="actions">${$('#actions').innerHTML}</div>`;
+  el.hidden = false;
+}
+
+function renderAll() {
+  f_uids(); applyAlpha();
+  renderScore(); renderStrip(); renderSeats(); renderBoard(); renderHand(); renderActions(); renderWidgets(); renderEnd();
+  if (!$('#drawer').hidden) renderDrawer();
+  $('#table').classList.toggle('narrow', isNarrow());
+}
+function renderToggles() {
+  for (const k of ['autoAdvice', 'openHands', 'stepMode', 'autoplay', 'ghosts', 'handPct', 'textOnly']) { const el = $('#t-' + k); if (el) el.checked = !!app.settings[k]; }
+  $('#t-speed').value = String(app.settings.speed);
+  $('#t-callout').value = String(app.settings.calloutSec);
+}
+function renderCustom() {
+  const M = wmodes();
+  let h = '<thead><tr><th>القطعة</th>' + Object.keys(WMODE).map(m => `<th>${WMODE[m]}</th>`).join('') + '<th>المكان</th></tr></thead><tbody>';
+  for (const k in WDEF) {
+    const cur = app.settings.wpos[k] ? 'custom' : (app.settings.wspot[k] || 'def');
+    h += `<tr><th>${WDEF[k].t}</th>${Object.keys(WMODE).map(m => `<td><input type="radio" name="wm-${k}" value="${m}" aria-label="${WDEF[k].t}: ${WMODE[m]}" ${M[k] === m ? 'checked' : ''}></td>`).join('')}<td><select class="spot" data-spot="${k}" aria-label="مكان ${WDEF[k].t}"><option value="def" ${cur === 'def' ? 'selected' : ''}>الافتراضي</option>${Object.keys(WSPOTS).map(x => `<option value="${x}" ${cur === x ? 'selected' : ''}>${WSPOTS[x]}</option>`).join('')}${cur === 'custom' ? '<option value="custom" selected>مخصص (بالسحب)</option>' : ''}</select></td></tr>`;
+  }
+  $('#c-table').innerHTML = h + '</tbody>';
+  $('#t-cpos').innerHTML = Object.keys(CPOS).map(x => `<option value="${x}" ${app.settings.cpos === x ? 'selected' : ''}>${CPOS[x]}</option>`).join('');
+  $('#t-alpha').value = Math.round(app.settings.alpha * 100); $('#t-alpha-v').textContent = Math.round(app.settings.alpha * 100) + '%';
+  renderToggles();
+}
+function applyAlpha() { $('#table').style.setProperty('--pa', app.settings.alpha); }
+function renderCount() { }
+function renderGuess() { }
+
+// ---------- التوزيع اليدوي ----------
+const manual = { own: new Int8Array(28).fill(-1), who: 0 };
+function renderManual() {
+  const cnt = [0, 0, 0, 0]; for (let i = 0; i < 28; i++) if (manual.own[i] >= 0) cnt[manual.own[i]]++;
+  $('#m-who').innerHTML = [0, 1, 2, 3].map(p => `<button type="button" class="${PCLS[p]}${manual.who === p ? ' on' : ''}" data-who="${p}">${PN[p]} <small>${cnt[p]}/7</small></button>`).join('') + `<button type="button" class="${manual.who === -1 ? 'on' : ''}" data-who="-1">عشوائي</button>`;
+  let h = '';
+  for (let a = 0; a < 7; a++) for (let b = 0; b < 7; b++) {
+    if (b < a) { h += '<span class="cgx"></span>'; continue; }
+    const id = TID[a][b], o = manual.own[id];
+    h += `<button type="button" class="cgc mg ${o >= 0 ? PCLS[o] + ' set' : ''}" data-mt="${id}">${thtml(a, b, 'v tiny')}<small>${o >= 0 ? PN[o] : ''}</small></button>`;
+  }
+  $('#m-grid').innerHTML = h;
+}
+function manualGo() {
+  const hands = new Int32Array(4), cnt = [0, 0, 0, 0], free = [];
+  for (let i = 0; i < 28; i++) { const o = manual.own[i]; if (o >= 0) { hands[o] |= 1 << i; cnt[o]++; } else free.push(i); }
+  for (let p = 0; p < 4; p++) if (cnt[p] > 7) { $('#m-err').textContent = `${PN[p]}: اخترت ${cnt[p]} أحجار، والحد 7.`; return; }
+  const seed = newSeed(), r = E.mulberry32(seed);
+  for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = free[i]; free[i] = free[j]; free[j] = t; }
+  for (let p = 0; p < 4; p++) while (cnt[p] < 7) { hands[p] |= 1 << free.pop(); cnt[p]++; }
+  const st = $('#m-start').value;
+  $('#manual').hidden = true; $('#m-err').textContent = '';
+  app.kind = 'match'; app.match = { score: [0, 0], target: 151, round: 0, next: null, nextReason: null };
+  startRound(st === 'd66' ? { hands, first: true, seed } : { hands, starter: +st, reason: 'manual', seed });
+}
+
+// ---------- مختبر العينات ----------
+const lab = { hands: null, seed: 0, open: false };
+function labNew(seed) { lab.seed = seed || newSeed(); lab.hands = E.deal(E.mulberry32(lab.seed)); renderLab(); }
+function handProfile(mask) {
+  const c = []; for (let n = 0; n < 7; n++) c.push(popcount(mask & NUMMASK[n]));
+  const mx = Math.max.apply(null, c), d = bitsOf(mask).filter(id => TD[id]).length, pips = pipsOf(mask);
+  const longs = c.map((v, n) => (v === mx ? n : -1)).filter(n => n >= 0), miss = c.map((v, n) => (v === 0 ? n : -1)).filter(n => n >= 0);
+  const notes = [];
+  const lp = ST.exact ? ST.exact.longest : null, tail = k => (lp ? lp.slice(k).reduce((a, b) => a + b, 0) : 0);
+  if (mx >= 5) notes.push(`يد هجومية قوية جداً: ${mx} من ${longs.map(n => AL[n]).join(' و')}. يد بهذا الطول تطلع ${pct(tail(5))} من المرات فقط. افتح رقمك وتمسّك به.`);
+  else if (mx === 4) notes.push(`يد هجومية: 4 من ${longs.map(n => AL[n]).join(' و')}. تطلع يد بيها 4 أو أكثر من رقم واحد ${pct(tail(4))} من المرات. أنت مرشح تكون صاحب اللعب بهذا الكيم.`);
+  else if (mx === 3) notes.push(`يد متوسطة: أطول رقم عندك 3 (${longs.map(n => NUM[n]).join('، ')}). هذا أكثر شكل شائع (${lp ? pct(lp[3]) : ''} من الأيادي). لا تتعصب لرقمك، وراقب رقم صاحبك.`);
+  else notes.push('يد مشتتة: كل رقم عندك منه حجرين بالكثير. إيدك للسند مو للهجوم: العب لصاحبك.');
+  if (d >= 3) notes.push(`${d} جفتات: حمل ثقيل. تخلّص منها مبكر، خصوصاً اللي ما عندك غيرها من رقمها.`);
+  else if (d === 0) notes.push('ما عندك ولا جفتة: إيدك مرنة، كل حجر يفتح رقمين.');
+  if (miss.length) notes.push(`ما عندك أي ${miss.map(n => NUM[n]).join(' ولا ')}: إذا انحصرت الطاولة على ${miss.length > 1 ? 'هذه الأرقام' : 'هذا الرقم'} تقول ماكو. لا تفتحه لأحد.`);
+  notes.push(`مجموع نقاطك ${pips} (المعدل 42). ${pips >= 50 ? 'يد ثقيلة: القفلة ضدك، فنزّل الثقيل أول.' : pips <= 34 ? 'يد خفيفة: القفلة غالباً لصالحك.' : ''}`);
+  return { c, mx, d, pips, notes };
+}
+function candTable(an, s, limit) {
+  return an.moves.slice(0, limit || 99).map((r, i) => { r.why = whyMove(r, s); return candHTML(r, i, s, an).replace(/<button class="sec-btn"[^>]*>.*?<\/button>/, ''); }).join('');
+}
+function renderLab() {
+  const mine = lab.hands[0], pf = handProfile(mine), rng = E.mulberry32(lab.seed + 17);
+  $('#lab-seed').textContent = 'عينة #' + lab.seed;
+  $('#lab-hand').innerHTML = bitsOf(mine).map(id => thtml(TA[id], TB[id], 'v big')).join('');
+  $('#lab-bars').innerHTML = pf.c.map((v, n) => `<div class="lb"><i style="height:${v / 7 * 100}%"></i><b>${v}</b><span>${NUM[n]}</span></div>`).join('');
+  $('#lab-notes').innerHTML = pf.notes.map(x => `<li>${x}</li>`).join('');
+  $('#lab-others').innerHTML = lab.open ? [1, 2, 3].map(p => `<div class="oh ${PCLS[p]}"><b>${PN[p]}</b>${bitsOf(lab.hands[p]).map(id => thtml(TA[id], TB[id], 'v tiny')).join('')}</div>`).join('') : '';
+  // أنت تفتح
+  const s1 = E.createRound({ hands: lab.hands, starter: 0, reason: 'won' });
+  const an1 = E.analyze(s1, 0, { N: 6000, K: 1500, base: true, rng, always: true });
+  window.__an1 = an1;
+  $('#lab-open').innerHTML = candTable(an1, s1, 4) + `<p class="fine">تظهر أفضل 4 من 7. كل لعبة جُرّبت على ${1500} توزيعة ممكنة لأحجار الباقين.</p>`;
+  // الدوشيش
+  let h = '';
+  if (mine & (1 << D66)) {
+    const k = pf.c[6], out = 7 - k;
+    h += `<p><b>الدوشيش بإيدك، فأنت تفتح به إجباري.</b> عندك ${cntW(k)} من الشش (مع الدوشيش)، والباقي عند غيرك ${out}.</p><ul class="pros"><li>يمينك يقول ماكو مباشرة باحتمال ${pct(C(21 - out, 7) / C(21, 7))}.</li><li>صاحبك عنده شش باحتمال ${pct(1 - C(21 - out, 7) / C(21, 7))}.</li></ul>`;
+    h += k >= 4 ? '<p>شش قوي: كل ما ترجع الطاولة على الشش أنت المستفيد. حافظ على شش واحد على الأقل للآخر.</p>' : k === 1 ? '<p>الدوشيش وحيد: فتحت رقم ما تملكه. أول رد يحدد من صاحب الشش، فراقب.</p>' : '<p>شش متوسط: لا تبني خطتك عليه وحده، وشوف شنو يكشف صاحبك.</p>';
+  } else {
+    const h2 = Int32Array.from(lab.hands); let q = 1; for (let p = 1; p < 4; p++) if (h2[p] & (1 << D66)) q = p;
+    if (q !== 3) { const give = bitsOf(h2[3])[0]; h2[q] &= ~(1 << D66); h2[q] |= 1 << give; h2[3] &= ~(1 << give); h2[3] |= 1 << D66; }
+    const s2 = E.createRound({ hands: h2, first: true }); E.play(s2, D66, 'R');
+    const lg = E.legalMoves(s2, 0);
+    h += '<p>الدوشيش مو بإيدك، فهو عند واحد من الثلاثة باحتمال متساوٍ (ثلث لكل واحد). نأخذ الحالة الأصعب: <b>يسارك فتح به ودورك مباشرة.</b></p>';
+    if (!lg.length) h += '<p class="cons-p">ما عندك ولا شش: تقول ماكو من أول نزلة، والكل يعرف أنك بدون شش.</p>';
+    else {
+      const an2 = E.analyze(s2, 0, { N: 6000, K: 1500, base: true, rng, always: true });
+      if (lg.length === 1) h += '<p>عندك شش واحد فقط، فالرد إجباري:</p>';
+      h += candTable(an2, s2, 4);
+    }
+  }
+  $('#lab-66').innerHTML = h;
+}
+
+// ---------- جداول الاحتمالات ----------
+function bars(rows, max) {
+  return '<div class="hb">' + rows.map(r => `<div class="hbr"><span>${r[0]}</span><i><u style="width:${Math.max(0.5, r[1] / max * 100)}%"></u></i><b>${(r[1] * 100).toFixed(r[1] < 0.0005 ? 3 : r[1] < 0.01 ? 2 : 1)}%</b></div>`).join('') + '</div>';
+}
+function renderOdds() {
+  const hy = k => C(7, k) * C(21, 7 - k) / C(28, 7);
+  $('#od-suit').innerHTML = bars([0, 1, 2, 3, 4, 5, 6].map(k => [k === 0 ? 'ولا حجر' : cntW(k), hy(k)]), hy(2));
+  const ex = ST.exact;
+  if (ex) {
+    $('#od-long').innerHTML = bars([2, 3, 4, 5, 6].map(k => [k + ' من نفس الرقم', ex.longest[k]]), ex.longest[3]);
+    $('#od-miss').innerHTML = bars([0, 1, 2, 3].map(k => [k === 0 ? 'عندك من كل الأرقام' : k === 1 ? 'ناقصك رقم واحد' : 'ناقصك ' + k + ' أرقام', ex.missing[k]]), ex.missing[1]);
+  }
+  let t = '<table class="numt wide"><thead><tr><th>بإيدك من الرقم</th><th>الباقي عند غيرك</th><th>يمينك يقول ماكو</th><th>صاحبك عنده منه</th><th>الخصمين الاثنين ماكو</th></tr></thead><tbody>';
+  for (let k = 1; k <= 7; k++) { const r = 7 - k; t += `<tr><th>${k}</th><td>${r}</td><td><b>${pct(C(21 - r, 7) / C(21, 7))}</b></td><td>${pct(1 - C(21 - r, 7) / C(21, 7))}</td><td>${r === 0 ? '100%' : (C(7, r) / C(21, r) * 100).toFixed(r > 3 ? 2 : 1) + '%'}</td></tr>`; }
+  $('#od-void').innerHTML = t + '</tbody></table>';
+  calc();
+}
+function calc() {
+  const U = +$('#c-u').value, r = Math.min(+$('#c-r').value, U), h = Math.min(+$('#c-h').value, U);
+  $('#c-u-v').textContent = U; $('#c-r-v').textContent = r; $('#c-h-v').textContent = h;
+  const p = C(U - r, h) / C(U, h);
+  $('#c-out').innerHTML = `احتمال يقول ماكو: <b>${isFinite(p) ? pct(p) : '—'}</b> <span class="muted">· احتمال عنده حجر واحد على الأقل: ${isFinite(p) ? pct(1 - p) : '—'}</span>`;
+}
+
+// ---------- الأرقام المحسوبة من المحاكاة داخل الدليل ----------
+function fillStats() {
+  const S = ST.sim; if (!S) return;
+  const pc = (a, b) => (b ? Math.round(a / b * 100) + '%' : '—'), f1 = x => x.toFixed(1);
+  const d4 = ['d4', 'd5', 'd6', 'd7'].reduce((o, k) => { const x = S.bySuit[k]; if (x) { o.n += x.n; o.win += x.win; } return o; }, { n: 0, win: 0 });
+  const d23 = ['d1', 'd2', 'd3'].reduce((o, k) => { const x = S.bySuit[k]; if (x) { o.n += x.n; o.win += x.win; } return o; }, { n: 0, win: 0 });
+  const V = {
+    rounds: S.rounds.toLocaleString('en-US'), firstWin: pc(S.first.win, S.first.n), freeWin: pc(S.free.win, S.free.n), freeDiff: f1(S.free.diff / S.free.n),
+    dom: pc(S.dom, S.rounds), block: pc(S.block, S.rounds), blockerWin: pc(S.blockerWin, S.block), blockerLose: pc(S.blockerLose, S.block), blockTie: pc(S.blockTie, S.block),
+    passes: f1(S.passes / S.rounds), seat0: pc(S.seat[0], S.dom), seat1: pc(S.seat[1], S.dom), seat2: pc(S.seat[2], S.dom), seat3: pc(S.seat[3], S.dom),
+    openDbl: pc(S.openDbl, S.openN), openLong: pc(S.openLongest, S.openN), d4win: pc(d4.win, d4.n), d23win: pc(d23.win, d23.n),
+    exT: pc(S.expose.truth, S.expose.n), exB: pc(S.expose.base, S.expose.n), sqT: pc(S.square.truth, S.square.n), sqB: pc(S.square.base, S.square.n),
+    odT: pc(S.openDblMore.truth, S.openDblMore.n), odB: pc(S.openDblMore.base, S.openDblMore.n), odC: (S.openDblMore.cnt / S.openDblMore.n).toFixed(1),
+    cpT: pc(S.coverPartner.truth, S.coverPartner.n), cpB: pc(S.coverPartner.base, S.coverPartner.n), spT: pc(S.supportPartner.truth, S.supportPartner.n), spB: pc(S.supportPartner.base, S.supportPartner.n),
+    sdT: pc(S.skipDbl.truth, S.skipDbl.n), sdB: pc(S.skipDbl.base, S.skipDbl.n), ptsWin: f1(S.ptsWin / S.ptsWinN), lowPips: f1(S.blockLowPips / S.blockLowN),
+    fpSame: S.firstPass ? pc(S.firstPass.same.win, S.firstPass.same.n) : '—', fpOther: S.firstPass ? pc(S.firstPass.other.win, S.firstPass.other.n) : '—',
+    lowB: S.blockLowIsBlocker != null ? pc(S.blockLowIsBlocker, S.block) : '—', lowP: S.blockLowIsPartner != null ? pc(S.blockLowIsPartner, S.block) : '—'
+  };
+  $$('[data-stat]').forEach(el => { const v = V[el.dataset.stat]; if (v != null) el.textContent = v; });
+  const bp = S.blockByPips, el = $('#st-blockpips');
+  if (bp && el) { const lab = { 'a0-3': '0 إلى 3', 'b4-6': '4 إلى 6', 'c7-9': '7 إلى 9', 'd10-14': '10 إلى 14', 'e15+': '15 فأكثر' }; el.innerHTML = Object.keys(bp).sort().map(k => `<tr><th>${lab[k]}</th><td>${bp[k].n}</td><td><b>${pc(bp[k].win, bp[k].n)}</b></td></tr>`).join(''); }
+}
+
+// ---------- التنقل والأحداث ----------
+// ---------- السحب والإفلات ----------
+function endEls(side) { return $$(`#chain [data-end~="${side}"], #endsbar [data-end="${side}"]`); }
+function optsFor(id) { return app.an ? app.an.moves.filter(r => r.id === id) : []; }
+function sideAt(x, y, opts) {
+  let best = null, bd = 1e9;
+  for (const r of opts) for (const el of endEls(r.side)) {
+    const b = el.getBoundingClientRect(), pad = 26;
+    if (x < b.left - pad || x > b.right + pad || y < b.top - pad || y > b.bottom + pad) continue;
+    let d = Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2));
+    if (el.dataset.end === 'L R') { const half = x < b.left + b.width / 2 ? 'L' : 'R'; if (half !== r.side) d += 1000; }
+    if (d < bd) { bd = d; best = r; }
+  }
+  return best;
+}
+function inTable(x, y) { const b = $('#chainbox').getBoundingClientRect(), pad = 90; return x >= b.left - pad && x <= b.right + pad && y >= b.top - pad && y <= b.bottom + pad; }
+function markDrop(opts, hot) {
+  const t = $('#table');
+  $$('#table .ok, #table .hot').forEach(e => e.classList.remove('ok', 'hot'));
+  if (!opts) { t.classList.remove('dropping', 'anywhere'); return; }
+  t.classList.add('dropping');
+  t.classList.toggle('anywhere', app.s.L < 0 || opts.length === 1);
+  for (const r of opts) endEls(r.side).forEach(e => e.classList.add(r === hot ? 'hot' : 'ok'));
+}
+function hideChooser() { const c = $('#chooser'); if (!c) return; c.hidden = true; c.innerHTML = ''; markDrop(null); }
+function showChooser(id, x, y) {
+  const opts = optsFor(id), c = $('#chooser');
+  c.innerHTML = `<b>${tname(id)} يركب على الطرفين. وين تنزّله؟</b><div class="row">${opts.map(r => `<button type="button" class="pri" data-play="${r.id}:${r.side}">على ${AL[r.covered]}</button>`).join('')}</div><button type="button" data-act="ch-cancel" style="width:100%;margin-top:8px">إلغاء</button><small>Esc يلغي ويرجع الحجر لإيدك</small>`;
+  c.hidden = false;
+  const w = 290, h = c.offsetHeight || 150;
+  c.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px';
+  c.style.top = Math.max(8, Math.min(innerHeight - h - 8, y + 16)) + 'px';
+  markDrop(opts, null);
+  c.querySelector('button').focus();
+}
+function bindDrag() {
+  $('#hand').addEventListener('pointerdown', e => {
+    const t = e.target.closest('.tile.can'); if (!t || e.button !== 0) return;
+    app.drag = { id: +t.dataset.id, x0: e.clientX, y0: e.clientY, el: t, moved: false };
+  });
+  window.addEventListener('pointermove', e => {
+    const d = app.drag; if (!d) return;
+    if (!d.moved) {
+      if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 7) return;
+      d.moved = true; hideChooser();
+      const b = d.el.getBoundingClientRect(); d.gx = b.width / 2; d.gy = b.height / 2;
+      d.ghost = d.el.cloneNode(true); d.ghost.classList.add('ghostdrag'); d.ghost.classList.remove('sel', 'can');
+      document.body.appendChild(d.ghost); d.el.classList.add('dragging'); d.opts = optsFor(d.id);
+    }
+    e.preventDefault();
+    d.ghost.style.transform = `translate(${e.clientX - d.gx}px,${e.clientY - d.gy}px) rotate(-7deg)`;
+    markDrop(d.opts, d.opts.length > 1 ? sideAt(e.clientX, e.clientY, d.opts) : d.opts[0]);
+  });
+  const finish = e => {
+    const d = app.drag; app.drag = null; if (!d || !d.moved) return;
+    d.ghost.remove(); d.el.classList.remove('dragging'); app.justDragged = Date.now();
+    const x = e.clientX, y = e.clientY, opts = d.opts;
+    if (e.type === 'pointercancel' || !inTable(x, y) || app.s.turn !== 0 || app.s.over) { markDrop(null); return; }
+    if (opts.length === 1) { markDrop(null); myPlay(opts[0]); return; }
+    const hit = sideAt(x, y, opts);
+    if (hit) { markDrop(null); myPlay(hit); return; }
+    showChooser(d.id, x, y);
+  };
+  window.addEventListener('pointerup', finish);
+  window.addEventListener('pointercancel', finish);
+}
+// سحب القطع في وضع الترتيب
+function bindWidgets() {
+  const box = $('#widgets');
+  let wd = null;
+  box.addEventListener('pointerdown', e => {
+    if (!$('#table').classList.contains('editing') || isNarrow()) return;
+    const hd = e.target.closest('.w > header'); if (!hd || e.target.closest('button')) return;
+    const w = hd.parentNode; wd = { w, k: w.dataset.w, sx: e.clientX, sy: e.clientY, x: w.offsetLeft, y: w.offsetTop }; w.style.left = w.offsetLeft + 'px'; w.style.right = 'auto';
+    w.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  box.addEventListener('pointermove', e => {
+    if (!wd) return;
+    const F = $('#table'), W = F.clientWidth, H = F.clientHeight;
+    const x = Math.round((wd.x + e.clientX - wd.sx) / 10) * 10, y = Math.round((wd.y + e.clientY - wd.sy) / 10) * 10;
+    wd.w.style.left = Math.max(0, Math.min(W - 100, x)) + 'px'; wd.w.style.top = Math.max(54, Math.min(H - 36, y)) + 'px';
+  });
+  box.addEventListener('pointerup', () => {
+    if (!wd) return;
+    const F = $('#table');
+    app.settings.wpos[wd.k] = { fx: wd.w.offsetLeft / F.clientWidth, fy: wd.w.offsetTop / F.clientHeight }; delete app.settings.wspot[wd.k];
+    saveSettings(); wd = null;
+  });
+  // القطع "عند المرور" تنفتح بالمرور
+  box.addEventListener('mouseover', e => { const w = e.target.closest('.w.hv'); if (w && !$('#table').classList.contains('editing')) { clearTimeout(w._t); w.classList.add('open'); } });
+  box.addEventListener('mouseout', e => { const w = e.target.closest('.w.hv'); if (w && !w.contains(e.relatedTarget)) { w._t = setTimeout(() => w.classList.remove('open'), 250); } });
+  box.addEventListener('focusin', e => { const w = e.target.closest('.w.hv'); if (w) w.classList.add('open'); });
+  // شريط الحركات: المرور يرجّع البطاقة
+  box.addEventListener('mouseover', e => {
+    const d = e.target.closest('[data-dot]'); if (!d || (app.callout && app.callout.pinned)) return;
+    const c = cardByUid(+d.dataset.dot); if (c) showCallout(c, { peek: true });
+  });
+  box.addEventListener('mouseout', e => {
+    const d = e.target.closest('[data-dot]'); if (!d || (app.callout && app.callout.pinned)) return;
+    if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('[data-dot]')) showCallout(null);
+  });
+  $('#callout').addEventListener('mouseenter', () => clearTimeout(app.cTimer));
+  $('#callout').addEventListener('mouseleave', () => { if (app.callout && !app.callout.pinned && !app.callout.peek && app.settings.calloutSec > 0) app.cTimer = setTimeout(flyAway, 1200); });
+}
+function fitSim() {
+  const v = $('#v-sim');
+  if (v.hidden) return;
+  const full = document.body.classList.contains('full');
+  $('#table').style.height = isNarrow() ? '' : Math.max(full ? 400 : 600, window.innerHeight - $('#table').getBoundingClientRect().top - (full ? 0 : 10)) + 'px';
+}
+function applyLayout() { fitSim(); if (app.s) renderAll(); }
+// ملء الشاشة: يجرب ملء الشاشة الحقيقي، وإذا رفضه المتصفح يملأ نافذة الصفحة بإخفاء رأس الموقع
+function setFull(on) {
+  document.body.classList.toggle('full', on);
+  const b = $('[data-act="fullscreen"]');
+  if (on) window.scrollTo(0, 0);
+  if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('span').textContent = on ? 'خروج' : 'ملء الشاشة'; b.title = on ? 'خروج من ملء الشاشة' : 'الطاولة تملأ الشاشة'; }
+  setTimeout(applyLayout, 60);
+}
+function toggleFull() {
+  const on = !document.body.classList.contains('full');
+  if (on) {
+    setFull(true);
+    try { const el = $('#v-sim'); const r = el.requestFullscreen && el.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* يبقى ملء النافذة */ }
+  } else {
+    try { if (document.fullscreenElement && document.exitFullscreen) { const r = document.exitFullscreen(); if (r && r.catch) r.catch(() => {}); } } catch (e) { /* تجاهل */ }
+    setFull(false);
+  }
+}
+const TABS = ['sim', 'lab', 'odds', 'guide'];
+function showTab() {
+  let t = (location.hash || '#sim').slice(1); if (!TABS.includes(t)) t = 'sim';
+  for (const k of TABS) { $('#v-' + k).hidden = k !== t; }
+  $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === t));
+  if (t === 'lab' && !lab.hands) labNew();
+  document.body.classList.toggle('simmode', t === 'sim');
+  if (t === 'sim') applyLayout();
+}
+function bind() {
+  window.addEventListener('hashchange', showTab);
+  document.addEventListener('click', e => {
+    if (app.callout && !app.callout.pinned && !app.callout.peek && app.settings.calloutSec === -1 && e.target.closest('#table') && !e.target.closest('#callout') && !e.target.closest('.tb')) showCallout(null);
+    const sn = e.target.closest('.snav a'); if (sn) { e.preventDefault(); const t = document.getElementById(sn.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const toc = e.target.closest('.toc a');
+    if (toc) { e.preventDefault(); const t = document.getElementById(toc.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const hd = e.target.closest('#dfeed article[data-card] header');
+    if (hd) { app.openCards.delete(+hd.parentNode.dataset.card); renderDrawer(); return; }
+    const ch = e.target.closest('#callout article header');
+    const end = e.target.closest('#chain [data-end], #endsbar [data-end]');
+    if (end && !e.target.closest('button') && app.sel != null && app.s.turn === 0) { const o = optsFor(app.sel); const r = o.length === 1 ? o[0] : o.find(x => end.dataset.end.split(' ').includes(x.side)); if (r) { myPlay(r); return; } }
+    const b = e.target.closest('button'); if (!b) return;
+    if (app.justDragged && Date.now() - app.justDragged < 300 && b.closest('#hand')) return;
+    if (b.dataset.card) { app.openCards.add(+b.dataset.card); renderDrawer(); return; }
+    if (b.dataset.dot) { const u = +b.dataset.dot, c = cardByUid(u); if (app.pinned === u) { app.pinned = null; showCallout(null); } else if (c) { app.pinned = u; showCallout(c, { pinned: true }); } renderWidgets(); return; }
+    if (b.dataset.wm) { const k = b.closest('.w').dataset.w; wmodes()[k] = b.dataset.wm; saveSettings(); renderWidgets(); return; }
+    if (b.dataset.tnum != null) { app.tnum = +b.dataset.tnum; if (wmodes().tiles === 'off') wmodes().tiles = 'fix'; renderWidgets(); const w = $('.w[data-w="tiles"]'); if (w && w.classList.contains('hv')) w.classList.add('open'); return; }
+    if (b.dataset.preset) { app.settings.wmode = Object.assign({}, WPRESETS[b.dataset.preset]); saveSettings(); renderWidgets(); renderCustom(); return; }
+    if (b.dataset.play) { hideChooser(); const [id, side] = b.dataset.play.split(':'); const r = app.an && app.an.moves.find(x => x.id === +id && x.side === side); if (r && app.s.turn === 0 && !app.s.over) myPlay(r); return; }
+    if (b.dataset.id != null && b.closest('#hand')) {
+      const id = +b.dataset.id, opts = optsFor(id);
+      if (!opts.length) return;
+      if (app.sel === id && opts.length === 1) { myPlay(opts[0]); return; }
+      app.sel = id; renderHand(); renderActions(); return;
+    }
+    if (b.dataset.mt != null) { const id = +b.dataset.mt; manual.own[id] = manual.own[id] === manual.who ? -1 : manual.who; $('#m-err').textContent = ''; renderManual(); return; }
+    if (b.dataset.who != null) { manual.who = +b.dataset.who; renderManual(); return; }
+    const act = b.dataset.act;
+    if (act === 'reveal') { app.revealed = true; renderBoard(); renderHand(); renderActions(); renderWidgets(); }
+    else if (act === 'unsel') { app.sel = null; renderHand(); renderActions(); }
+    else if (act === 'ch-cancel') hideChooser();
+    else if (act === 'custom') { renderCustom(); $('#custom').hidden = false; }
+    else if (act === 'c-close') $('#custom').hidden = true;
+    else if (act === 'edit') { $('#custom').hidden = true; $('#table').classList.add('editing'); $('#editbar').hidden = false; $$('.w.open').forEach(w => w.classList.remove('open')); }
+    else if (act === 'edit-done') { $('#table').classList.remove('editing'); $('#editbar').hidden = true; renderWidgets(); }
+    else if (act === 'reset-pos') { app.settings.wpos = {}; app.settings.wspot = {}; saveSettings(); renderWidgets(); renderCustom(); }
+    else if (act === 'history') { $('#drawer').hidden = false; app.drawerRound = 'cur'; renderDrawer(); }
+    else if (act === 'd-close') $('#drawer').hidden = true;
+    else if (act === 'c-prev') stepPinned(-1);
+    else if (act === 'c-next') stepPinned(1);
+    else if (act === 'fullscreen') toggleFull();
+    else if (act === 'c-dismiss') { showCallout(null); const f = app.pending; if (f) { app.pending = null; f(); } }
+    else if (act === 'c-unpin') { app.pinned = null; showCallout(null); renderWidgets(); }
+    else if (act === 'end-close') { app.endOpen = false; renderEnd(); renderActions(); }
+    else if (act === 'end-show') { app.endOpen = true; renderEnd(); renderActions(); }
+    else if (act === 'step') { const f = app.pending; app.pending = null; if (f) f(); }
+    else if (act === 'next') startRound({});
+    else if (act === 'replay') replaySame();
+    else if (act === 'match') startMatch();
+    else if (act === 'drill') startDrill(app.kind);
+    else if (act === 'new') { const v = $('#scenario').value; if (v === 'match') startMatch(); else startDrill(v); }
+    else if (act === 'manual') { $('#manual').hidden = false; renderManual(); }
+    else if (act === 'm-close') $('#manual').hidden = true;
+    else if (act === 'm-clear') { manual.own.fill(-1); renderManual(); }
+    else if (act === 'm-go') manualGo();
+    else if (act === 'lab-new') labNew();
+    else if (act === 'lab-play') { app.kind = 'match'; app.match = { score: [0, 0], target: 151, round: 0, next: null, nextReason: null }; app.rounds = []; location.hash = '#sim'; startRound({ hands: lab.hands, starter: 0, reason: 'won', seed: lab.seed }); }
+    else if (act === 'lab-play66') { app.kind = 'match'; app.match = { score: [0, 0], target: 151, round: 0, next: null, nextReason: null }; app.rounds = []; location.hash = '#sim'; startRound({ hands: lab.hands, first: true, seed: lab.seed }); }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.id && t.id.startsWith('t-')) {
+      const k = t.id.slice(2);
+      if (k === 'speed') app.settings.speed = +t.value; else if (k === 'callout') app.settings.calloutSec = +t.value; else if (k === 'cpos') app.settings.cpos = t.value; else if (k === 'alpha') app.settings.alpha = +t.value / 100; else app.settings[k] = t.checked;
+      if (k === 'handPct') renderHand();
+      if (k === 'textOnly' && app.callout) placeCallout(app.callout.c);
+      if (k === 'cpos' && app.callout) placeCallout(app.callout.c);
+      saveSettings();
+      if (k === 'openHands') renderSeats();
+      if (k === 'ghosts') renderBoard();
+      if (k === 'autoAdvice' && t.checked) { app.revealed = true; renderBoard(); renderActions(); renderWidgets(); }
+      if (k === 'stepMode' && !t.checked && app.pending) { const f = app.pending; app.pending = null; f(); }
+      if (k === 'autoplay' && t.checked && app.s && !app.s.over && app.s.turn === 0 && app.an) myPlay(app.an.moves[0], true);
+    }
+    if (t.id === 'scenario') { if (t.value === 'match') startMatch(); else startDrill(t.value); }
+    if (t.id === 'd-round') { app.drawerRound = t.value; renderDrawer(); }
+    if (t.id === 'lab-openh') { lab.open = t.checked; renderLab(); }
+    if (t.dataset && t.dataset.spot) { const k = t.dataset.spot; delete app.settings.wpos[k]; if (t.value === 'def') delete app.settings.wspot[k]; else if (t.value !== 'custom') app.settings.wspot[k] = t.value; saveSettings(); renderWidgets(); renderCustom(); }
+    if (t.name && t.name.startsWith('wm-')) { wmodes()[t.name.slice(3)] = t.value; saveSettings(); renderWidgets(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!$('#chooser').hidden) hideChooser();
+      else if (!$('#custom').hidden) $('#custom').hidden = true;
+      else if (!$('#manual').hidden) $('#manual').hidden = true;
+      else if (!$('#drawer').hidden) $('#drawer').hidden = true;
+      else if ($('#table').classList.contains('editing')) { $('#table').classList.remove('editing'); $('#editbar').hidden = true; renderWidgets(); }
+      else if (app.callout && app.callout.pinned) { app.pinned = null; showCallout(null); renderWidgets(); }
+    }
+    if (app.callout && app.callout.pinned && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); stepPinned(e.key === 'ArrowLeft' ? 1 : -1); }
+  });
+  document.addEventListener('input', e => { if (e.target.closest('#calc')) calc(); if (e.target.id === 't-alpha') { app.settings.alpha = +e.target.value / 100; $('#t-alpha-v').textContent = e.target.value + '%'; applyAlpha(); saveSettings(); } });
+}
+function initStatic() {
+  $$('[data-t]').forEach(el => { const [a, b] = el.dataset.t.split('-').map(Number); el.innerHTML = thtml(a, b, (a === b ? 'v' : 'h') + ' mini'); el.classList.add('tn'); });
+  $('#scenario').innerHTML = '<option value="match">لعبة كاملة إلى 151</option>' + Object.keys(DRILLS).map(k => `<option value="${k}">تمرين: ${DRILLS[k]}</option>`).join('');
+}
+window.__app = app;
+document.addEventListener('DOMContentLoaded', () => { initStatic(); bind(); bindDrag(); bindWidgets(); fillStats(); renderOdds(); wmodes(); app.openCards = new Set(); app.rounds = []; showTab(); startMatch(); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('full') && app.wasFs) setFull(false); app.wasFs = !!document.fullscreenElement; setTimeout(applyLayout, 60); }); let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { fitSim(); applyLayout(); }, 120); }); });
+})();
+
+</script>
+</body>
+</html>
